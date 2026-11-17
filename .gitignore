@@ -218,3 +218,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# exclude data
+reproduction/results/table1
+reproduction/results/table2
+reproduction/results/fig1
+*.xml
+*.iml
