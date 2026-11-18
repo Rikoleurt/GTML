@@ -1,4 +1,21 @@
-# Topological Graph Neural Networks
+# GTML
+Project for the GTML course at the UNIFR
+
+This repository reproduces and extends **Topological Graph Neural Networks (TOGL)**,
+Horn et al., ICLR 2022. It is built on the authors' code
+([BorgwardtLab/TOGL](https://github.com/BorgwardtLab/TOGL)), whose model code in `topognn/` is unmodified.
+
+| Folder | Contents |
+|---|---|
+| [`repro/`](repro/) | Reproduction of Figure 1, Table 1 and Table 2 (scripts, per-run results, logs), graph-structure analysis, and the **decision log of every deviation from the paper**. Start with [`repro/README.md`](repro/README.md). |
+| [`reproduction/`](reproduction/) | Result plots (comparison and learning-loss curves per data set). See [`reproduction/results/README_plots.md`](reproduction/results/README_plots.md). |
+| `topognn/`, `repos/`, `data/` | Original TOGL code, persistent-homology submodule, data-set folders (most data downloads automatically). |
+
+---
+
+*The original TOGL README follows.*
+
+## Topological Graph Neural Networks
 
 This repository contains the code for our ICLR 2022 paper &ldquo;Topological
 Graph Neural Networks.&ldquo; This repository requires either Python 3.7 or 3.8 to
