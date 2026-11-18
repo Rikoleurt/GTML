@@ -1,0 +1,9 @@
+WARNING:root:The OGB package is out of date. Your version is 1.3.3, while the latest version is 1.3.6.
+Using backend: pytorch
+Global seed set to 5
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+lr=6.8359375e-07 is lower than min_lr=1e-06. Stopping training.
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+{"results_file": "repro/results/table1/ENZYMES/GIN-4/base/fold5.json", "test": {"test_loss": 1.8085960149765015, "test_acc": 0.13333334028720856}, "epochs": 272}

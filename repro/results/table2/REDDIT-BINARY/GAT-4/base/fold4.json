@@ -1,0 +1,52 @@
+{
+ "args": {
+  "model": "GNN",
+  "dataset": "REDDIT-BINARY",
+  "training_seed": 4,
+  "max_epochs": 1000,
+  "paired": false,
+  "merged": false,
+  "results_file": "repro/results/table2/REDDIT-BINARY/GAT-4/base/fold4.json",
+  "num_workers": 0,
+  "hidden_dim": 146,
+  "depth": 4,
+  "lr": 0.0007,
+  "lr_patience": 25,
+  "min_lr": 1e-06,
+  "dropout_p": 0.0,
+  "GIN": false,
+  "GAT": true,
+  "GatedGCN": false,
+  "train_eps": true,
+  "batch_norm": true,
+  "residual": true,
+  "save_filtration": false,
+  "add_mlp": false,
+  "weight_decay": 0.0,
+  "dropout_input_p": 0.0,
+  "dropout_edges_p": 0.0,
+  "num_heads_gnn": 1,
+  "use_node_attributes": true,
+  "fold": 4,
+  "seed": 42,
+  "batch_size": 20,
+  "legacy": false,
+  "benchmark_idx": true
+ },
+ "n_params": 101945,
+ "epochs": 370,
+ "seconds": 10694.639757156372,
+ "val": {
+  "val_loss": 0.30799663066864014,
+  "val_acc": 0.8899999856948853
+ },
+ "test": {
+  "test_loss": 10.53312873840332,
+  "test_acc": 0.7418546080589294,
+  "test_rocauc": 0.7343467336683417
+ },
+ "last_epoch_test": {
+  "test_loss": 24.851701736450195,
+  "test_acc": 0.7268170714378357
+ }
+}

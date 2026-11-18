@@ -1,0 +1,47 @@
+{
+ "args": {
+  "model": "GNN",
+  "dataset": "CIFAR10",
+  "training_seed": 3,
+  "max_epochs": 1000,
+  "paired": false,
+  "merged": false,
+  "results_file": "repro/results/table2/CIFAR10/GIN-4/base/seed3.json",
+  "num_workers": 0,
+  "hidden_dim": 146,
+  "depth": 4,
+  "lr": 0.001,
+  "lr_patience": 10,
+  "min_lr": 1e-05,
+  "dropout_p": 0.0,
+  "GIN": true,
+  "GAT": false,
+  "GatedGCN": false,
+  "train_eps": true,
+  "batch_norm": true,
+  "residual": true,
+  "save_filtration": false,
+  "add_mlp": false,
+  "weight_decay": 0.0,
+  "dropout_input_p": 0.0,
+  "dropout_edges_p": 0.0,
+  "num_heads_gnn": 1,
+  "batch_size": 128,
+  "use_node_attributes": true
+ },
+ "n_params": 187509,
+ "epochs": 135,
+ "seconds": 2380.750680923462,
+ "val": {
+  "val_loss": 1.2165436744689941,
+  "val_acc": 0.5716000199317932
+ },
+ "test": {
+  "test_loss": 1.2622267007827759,
+  "test_acc": 0.5590999722480774
+ },
+ "last_epoch_test": {
+  "test_loss": 1.417487621307373,
+  "test_acc": 0.5565999746322632
+ }
+}

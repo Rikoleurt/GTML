@@ -1,0 +1,9 @@
+WARNING:root:The OGB package is out of date. Your version is 1.3.3, while the latest version is 1.3.6.
+Using backend: pytorch
+Global seed set to 0
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+lr=6.8359375e-07 is lower than min_lr=1e-06. Stopping training.
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+{"results_file": "repro/results/table2/IMDB-BINARY/GCN-3-TOGL-1/coord/fold0.json", "test": {"test_loss": 0.5920045375823975, "test_acc": 0.7373737096786499, "test_rocauc": 0.8269073010664479}, "epochs": 268}

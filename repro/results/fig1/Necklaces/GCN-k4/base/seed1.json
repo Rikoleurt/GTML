@@ -1,0 +1,52 @@
+{
+ "args": {
+  "model": "GNN",
+  "dataset": "Necklaces",
+  "training_seed": 1,
+  "max_epochs": 1000,
+  "paired": false,
+  "merged": false,
+  "results_file": "repro/results/fig1/Necklaces/GCN-k4/base/seed1.json",
+  "num_workers": 0,
+  "hidden_dim": 146,
+  "depth": 4,
+  "lr": 0.001,
+  "lr_patience": 10,
+  "min_lr": 1e-05,
+  "dropout_p": 0.0,
+  "GIN": false,
+  "GAT": false,
+  "GatedGCN": false,
+  "train_eps": true,
+  "batch_norm": true,
+  "residual": true,
+  "save_filtration": false,
+  "add_mlp": false,
+  "weight_decay": 0.0,
+  "dropout_input_p": 0.0,
+  "dropout_edges_p": 0.0,
+  "num_heads_gnn": 1,
+  "use_node_attributes": true,
+  "seed": 1,
+  "batch_size": 32,
+  "min_cycle": 3,
+  "k_clique": 17,
+  "p_ER_graph": 0.5
+ },
+ "n_params": 101069,
+ "epochs": 87,
+ "seconds": 49.20468091964722,
+ "val": {
+  "val_loss": 0.6168583035469055,
+  "val_acc": 0.6483516693115234
+ },
+ "test": {
+  "test_loss": 0.814946174621582,
+  "test_acc": 0.5353535413742065,
+  "test_rocauc": 0.5676784249384742
+ },
+ "last_epoch_test": {
+  "test_loss": 1.7601406574249268,
+  "test_acc": 0.6969696879386902
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "args": {
+  "model": "GNN",
+  "dataset": "ENZYMES",
+  "training_seed": 9,
+  "max_epochs": 1000,
+  "paired": false,
+  "merged": false,
+  "results_file": "repro/results/table2/ENZYMES/GAT-4/base/fold9.json",
+  "num_workers": 0,
+  "hidden_dim": 146,
+  "depth": 4,
+  "lr": 0.0007,
+  "lr_patience": 25,
+  "min_lr": 1e-06,
+  "dropout_p": 0.0,
+  "GIN": false,
+  "GAT": true,
+  "GatedGCN": false,
+  "train_eps": true,
+  "batch_norm": true,
+  "residual": true,
+  "save_filtration": false,
+  "add_mlp": false,
+  "weight_decay": 0.0,
+  "dropout_input_p": 0.0,
+  "dropout_edges_p": 0.0,
+  "num_heads_gnn": 1,
+  "use_node_attributes": true,
+  "fold": 9,
+  "seed": 42,
+  "batch_size": 20,
+  "legacy": true,
+  "benchmark_idx": true
+ },
+ "n_params": 104575,
+ "epochs": 312,
+ "seconds": 326.1849081516266,
+ "val": {
+  "val_loss": 1.5029723644256592,
+  "val_acc": 0.5333333611488342
+ },
+ "test": {
+  "test_loss": 1.9277465343475342,
+  "test_acc": 0.3166666626930237
+ },
+ "last_epoch_test": {
+  "test_loss": 3.232996702194214,
+  "test_acc": 0.3499999940395355
+ }
+}

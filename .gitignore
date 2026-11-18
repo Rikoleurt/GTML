@@ -160,3 +160,18 @@ dmypy.json
 cython_debug/
 
 slurm-*.out
+
+# --- reproduction (repro/) ---
+.DS_Store
+/data/*
+!/data/Benchmark_idx/
+!/data/SYNTHETIC/
+!/data/rook/
+!/data/.gitkeep
+repro/results.zip
+repro/results/**/*_run/
+repro/local_progress.log
+repro/cluster_jobs.txt
+
+# keep per-run training logs of the reproduction
+!repro/logs/*.log

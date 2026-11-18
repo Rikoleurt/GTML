@@ -1,0 +1,63 @@
+{
+ "args": {
+  "model": "TopoGNN",
+  "dataset": "MNIST",
+  "training_seed": 1,
+  "max_epochs": 1000,
+  "paired": false,
+  "merged": false,
+  "results_file": "repro/results/table1/MNIST/GIN-3-TOGL-1/deepset/seed1.json",
+  "num_workers": 0,
+  "hidden_dim": 146,
+  "depth": 3,
+  "lr": 0.001,
+  "lr_patience": 10,
+  "min_lr": 1e-05,
+  "dropout_p": 0.0,
+  "GIN": true,
+  "GAT": false,
+  "GatedGCN": false,
+  "train_eps": true,
+  "batch_norm": true,
+  "residual": true,
+  "save_filtration": false,
+  "add_mlp": false,
+  "weight_decay": 0.0,
+  "dropout_input_p": 0.0,
+  "dropout_edges_p": 0.0,
+  "num_heads_gnn": 1,
+  "filtration_hidden": 32,
+  "num_filtrations": 8,
+  "tanh_filtrations": false,
+  "deepset_type": "full",
+  "swap_bn_order": false,
+  "dim1": true,
+  "num_coord_funs": 3,
+  "togl_position": 1,
+  "residual_and_bn": true,
+  "share_filtration_parameters": true,
+  "fake": false,
+  "deepset": true,
+  "dim0_out_dim": 32,
+  "dim1_out_dim": 32,
+  "dist_dim1": false,
+  "aggregation_fn": "mean",
+  "batch_size": 128,
+  "use_node_attributes": false
+ },
+ "n_params": 164986,
+ "epochs": 121,
+ "seconds": 4447.7808492183685,
+ "val": {
+  "val_loss": 0.5010269284248352,
+  "val_acc": 0.8637999892234802
+ },
+ "test": {
+  "test_loss": 0.47869548201560974,
+  "test_acc": 0.8619999885559082
+ },
+ "last_epoch_test": {
+  "test_loss": 1.0438611507415771,
+  "test_acc": 0.8547000288963318
+ }
+}

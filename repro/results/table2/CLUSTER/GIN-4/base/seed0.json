@@ -1,0 +1,47 @@
+{
+ "args": {
+  "model": "GNN",
+  "dataset": "CLUSTER",
+  "training_seed": 0,
+  "max_epochs": 1000,
+  "paired": false,
+  "merged": false,
+  "results_file": "repro/results/table2/CLUSTER/GIN-4/base/seed0.json",
+  "num_workers": 0,
+  "hidden_dim": 146,
+  "depth": 4,
+  "lr": 0.001,
+  "lr_patience": 10,
+  "min_lr": 1e-05,
+  "dropout_p": 0.0,
+  "GIN": true,
+  "GAT": false,
+  "GatedGCN": false,
+  "train_eps": true,
+  "batch_norm": true,
+  "residual": true,
+  "save_filtration": false,
+  "add_mlp": false,
+  "weight_decay": 0.0,
+  "dropout_input_p": 0.0,
+  "dropout_edges_p": 0.0,
+  "num_heads_gnn": 1,
+  "batch_size": 128,
+  "use_node_attributes": true
+ },
+ "n_params": 187507,
+ "epochs": 136,
+ "seconds": 594.6715216636658,
+ "val": {
+  "val_loss": 1.106522798538208,
+  "val_acc": 0.5861941576004028
+ },
+ "test": {
+  "test_loss": 1.10218346118927,
+  "test_acc": 0.5873734951019287
+ },
+ "last_epoch_test": {
+  "test_loss": 1.1027973890304565,
+  "test_acc": 0.5868299007415771
+ }
+}

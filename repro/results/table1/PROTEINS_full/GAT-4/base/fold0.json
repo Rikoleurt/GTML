@@ -1,0 +1,52 @@
+{
+ "args": {
+  "model": "GNN",
+  "dataset": "PROTEINS_full",
+  "training_seed": 0,
+  "max_epochs": 1000,
+  "paired": false,
+  "merged": false,
+  "results_file": "repro/results/table1/PROTEINS_full/GAT-4/base/fold0.json",
+  "num_workers": 0,
+  "hidden_dim": 146,
+  "depth": 4,
+  "lr": 0.0007,
+  "lr_patience": 25,
+  "min_lr": 1e-06,
+  "dropout_p": 0.0,
+  "GIN": false,
+  "GAT": true,
+  "GatedGCN": false,
+  "train_eps": true,
+  "batch_norm": true,
+  "residual": true,
+  "save_filtration": false,
+  "add_mlp": false,
+  "weight_decay": 0.0,
+  "dropout_input_p": 0.0,
+  "dropout_edges_p": 0.0,
+  "num_heads_gnn": 1,
+  "use_node_attributes": false,
+  "fold": 0,
+  "seed": 42,
+  "batch_size": 20,
+  "legacy": true,
+  "benchmark_idx": true
+ },
+ "n_params": 102237,
+ "epochs": 318,
+ "seconds": 667.9426968097687,
+ "val": {
+  "val_loss": 0.5735917687416077,
+  "val_acc": 0.6964285969734192
+ },
+ "test": {
+  "test_loss": 0.5549794435501099,
+  "test_acc": 0.7232142686843872,
+  "test_rocauc": 0.7545605306799337
+ },
+ "last_epoch_test": {
+  "test_loss": 0.5679164528846741,
+  "test_acc": 0.7232142686843872
+ }
+}

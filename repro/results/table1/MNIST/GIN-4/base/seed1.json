@@ -1,0 +1,47 @@
+{
+ "args": {
+  "model": "GNN",
+  "dataset": "MNIST",
+  "training_seed": 1,
+  "max_epochs": 1000,
+  "paired": false,
+  "merged": false,
+  "results_file": "repro/results/table1/MNIST/GIN-4/base/seed1.json",
+  "num_workers": 0,
+  "hidden_dim": 146,
+  "depth": 4,
+  "lr": 0.001,
+  "lr_patience": 10,
+  "min_lr": 1e-05,
+  "dropout_p": 0.0,
+  "GIN": true,
+  "GAT": false,
+  "GatedGCN": false,
+  "train_eps": true,
+  "batch_norm": true,
+  "residual": true,
+  "save_filtration": false,
+  "add_mlp": false,
+  "weight_decay": 0.0,
+  "dropout_input_p": 0.0,
+  "dropout_edges_p": 0.0,
+  "num_heads_gnn": 1,
+  "batch_size": 128,
+  "use_node_attributes": false
+ },
+ "n_params": 186925,
+ "epochs": 122,
+ "seconds": 1953.3834490776062,
+ "val": {
+  "val_loss": 0.5335386395454407,
+  "val_acc": 0.8321999907493591
+ },
+ "test": {
+  "test_loss": 0.5639128088951111,
+  "test_acc": 0.8238000273704529
+ },
+ "last_epoch_test": {
+  "test_loss": 0.9514997005462646,
+  "test_acc": 0.8314999938011169
+ }
+}

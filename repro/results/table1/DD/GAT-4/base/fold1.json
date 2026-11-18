@@ -1,0 +1,52 @@
+{
+ "args": {
+  "model": "GNN",
+  "dataset": "DD",
+  "training_seed": 1,
+  "max_epochs": 1000,
+  "paired": false,
+  "merged": false,
+  "results_file": "repro/results/table1/DD/GAT-4/base/fold1.json",
+  "num_workers": 0,
+  "hidden_dim": 146,
+  "depth": 4,
+  "lr": 0.0007,
+  "lr_patience": 25,
+  "min_lr": 1e-06,
+  "dropout_p": 0.0,
+  "GIN": false,
+  "GAT": true,
+  "GatedGCN": false,
+  "train_eps": true,
+  "batch_norm": true,
+  "residual": true,
+  "save_filtration": false,
+  "add_mlp": false,
+  "weight_decay": 0.0,
+  "dropout_input_p": 0.0,
+  "dropout_edges_p": 0.0,
+  "num_heads_gnn": 1,
+  "use_node_attributes": false,
+  "fold": 1,
+  "seed": 42,
+  "batch_size": 20,
+  "legacy": true,
+  "benchmark_idx": true
+ },
+ "n_params": 102237,
+ "epochs": 407,
+ "seconds": 8453.024194717407,
+ "val": {
+  "val_loss": 0.5413069128990173,
+  "val_acc": 0.7542372941970825
+ },
+ "test": {
+  "test_loss": 0.5675424933433533,
+  "test_acc": 0.7033898234367371,
+  "test_rocauc": 0.6935817805383022
+ },
+ "last_epoch_test": {
+  "test_loss": 0.6190093159675598,
+  "test_acc": 0.6355932354927063
+ }
+}

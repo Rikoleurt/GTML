@@ -1,0 +1,47 @@
+{
+ "args": {
+  "model": "GNN",
+  "dataset": "MNIST",
+  "training_seed": 0,
+  "max_epochs": 1000,
+  "paired": false,
+  "merged": false,
+  "results_file": "repro/results/table1/MNIST/GAT-4/base/seed0.json",
+  "num_workers": 0,
+  "hidden_dim": 146,
+  "depth": 4,
+  "lr": 0.001,
+  "lr_patience": 10,
+  "min_lr": 1e-05,
+  "dropout_p": 0.0,
+  "GIN": false,
+  "GAT": true,
+  "GatedGCN": false,
+  "train_eps": true,
+  "batch_norm": true,
+  "residual": true,
+  "save_filtration": false,
+  "add_mlp": false,
+  "weight_decay": 0.0,
+  "dropout_input_p": 0.0,
+  "dropout_edges_p": 0.0,
+  "num_heads_gnn": 1,
+  "batch_size": 128,
+  "use_node_attributes": false
+ },
+ "n_params": 102241,
+ "epochs": 94,
+ "seconds": 1917.398330450058,
+ "val": {
+  "val_loss": 0.8170357346534729,
+  "val_acc": 0.725600004196167
+ },
+ "test": {
+  "test_loss": 0.8458672165870667,
+  "test_acc": 0.7160999774932861
+ },
+ "last_epoch_test": {
+  "test_loss": 0.8528771996498108,
+  "test_acc": 0.7160999774932861
+ }
+}

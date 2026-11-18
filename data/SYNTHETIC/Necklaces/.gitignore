@@ -1,2 +1,4 @@
 *
 !.gitignore
+!graphs.txt
+!labels.pt

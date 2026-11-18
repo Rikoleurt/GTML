@@ -1,0 +1,5 @@
+WARNING:root:The OGB package is out of date. Your version is 1.3.3, while the latest version is 1.3.6.
+Using backend: pytorch
+Global seed set to 6
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores

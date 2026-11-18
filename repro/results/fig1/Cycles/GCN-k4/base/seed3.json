@@ -1,0 +1,52 @@
+{
+ "args": {
+  "model": "GNN",
+  "dataset": "Cycles",
+  "training_seed": 3,
+  "max_epochs": 1000,
+  "paired": false,
+  "merged": false,
+  "results_file": "repro/results/fig1/Cycles/GCN-k4/base/seed3.json",
+  "num_workers": 0,
+  "hidden_dim": 146,
+  "depth": 4,
+  "lr": 0.001,
+  "lr_patience": 10,
+  "min_lr": 1e-05,
+  "dropout_p": 0.0,
+  "GIN": false,
+  "GAT": false,
+  "GatedGCN": false,
+  "train_eps": true,
+  "batch_norm": true,
+  "residual": true,
+  "save_filtration": false,
+  "add_mlp": false,
+  "weight_decay": 0.0,
+  "dropout_input_p": 0.0,
+  "dropout_edges_p": 0.0,
+  "num_heads_gnn": 1,
+  "use_node_attributes": true,
+  "seed": 3,
+  "batch_size": 32,
+  "min_cycle": 3,
+  "k_clique": 17,
+  "p_ER_graph": 0.5
+ },
+ "n_params": 101069,
+ "epochs": 97,
+ "seconds": 55.32013201713562,
+ "val": {
+  "val_loss": 0.011039936915040016,
+  "val_acc": 1.0
+ },
+ "test": {
+  "test_loss": 0.05909939855337143,
+  "test_acc": 0.9797979593276978,
+  "test_rocauc": 0.9995898277276456
+ },
+ "last_epoch_test": {
+  "test_loss": 0.02836892008781433,
+  "test_acc": 0.9797979593276978
+ }
+}

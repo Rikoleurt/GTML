@@ -1,0 +1,52 @@
+{
+ "args": {
+  "model": "GNN",
+  "dataset": "IMDB-BINARY",
+  "training_seed": 2,
+  "max_epochs": 1000,
+  "paired": false,
+  "merged": false,
+  "results_file": "repro/results/table2/IMDB-BINARY/GAT-4/base/fold2.json",
+  "num_workers": 0,
+  "hidden_dim": 146,
+  "depth": 4,
+  "lr": 0.0007,
+  "lr_patience": 25,
+  "min_lr": 1e-06,
+  "dropout_p": 0.0,
+  "GIN": false,
+  "GAT": true,
+  "GatedGCN": false,
+  "train_eps": true,
+  "batch_norm": true,
+  "residual": true,
+  "save_filtration": false,
+  "add_mlp": false,
+  "weight_decay": 0.0,
+  "dropout_input_p": 0.0,
+  "dropout_edges_p": 0.0,
+  "num_heads_gnn": 1,
+  "use_node_attributes": true,
+  "fold": 2,
+  "seed": 42,
+  "batch_size": 20,
+  "legacy": false,
+  "benchmark_idx": true
+ },
+ "n_params": 180785,
+ "epochs": 267,
+ "seconds": 185.6571798324585,
+ "val": {
+  "val_loss": 0.575591504573822,
+  "val_acc": 0.7171717286109924
+ },
+ "test": {
+  "test_loss": 0.5060730576515198,
+  "test_acc": 0.7272727489471436,
+  "test_rocauc": 0.8412438625204582
+ },
+ "last_epoch_test": {
+  "test_loss": 1.795215129852295,
+  "test_acc": 0.7373737096786499
+ }
+}

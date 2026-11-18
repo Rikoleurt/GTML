@@ -1,0 +1,49 @@
+{
+ "args": {
+  "model": "GNN",
+  "dataset": "MOLHIV",
+  "training_seed": 3,
+  "max_epochs": 1000,
+  "paired": false,
+  "merged": false,
+  "results_file": "repro/results/table1/MOLHIV/GCN-4/base/seed3.json",
+  "num_workers": 0,
+  "hidden_dim": 146,
+  "depth": 4,
+  "lr": 0.001,
+  "lr_patience": 10,
+  "min_lr": 1e-05,
+  "dropout_p": 0.0,
+  "GIN": false,
+  "GAT": false,
+  "GatedGCN": false,
+  "train_eps": true,
+  "batch_norm": true,
+  "residual": true,
+  "save_filtration": false,
+  "add_mlp": false,
+  "weight_decay": 0.0,
+  "dropout_input_p": 0.0,
+  "dropout_edges_p": 0.0,
+  "num_heads_gnn": 1,
+  "use_node_attributes": false,
+  "seed": 42,
+  "batch_size": 128
+ },
+ "n_params": 101069,
+ "epochs": 89,
+ "seconds": 557.7020184993744,
+ "val": {
+  "val_loss": 0.09186748415231705,
+  "val_acc": 0.9803063273429871
+ },
+ "test": {
+  "test_loss": 0.13639220595359802,
+  "test_acc": 0.9683929085731506,
+  "test_rocauc": 0.6420962166129126
+ },
+ "last_epoch_test": {
+  "test_loss": 0.13079093396663666,
+  "test_acc": 0.9683929085731506
+ }
+}
