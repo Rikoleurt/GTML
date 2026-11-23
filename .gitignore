@@ -225,3 +225,7 @@ reproduction/results/table2
 reproduction/results/fig1
 *.xml
 *.iml
+data
+
+# Local agent instructions
+/AGENTS.md
