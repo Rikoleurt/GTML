@@ -25,17 +25,17 @@ REPO = Path(__file__).resolve().parents[1]
 DATASETS = ('REDDIT-BINARY', 'CIFAR10')
 COLORS = ('#147d92', '#dc7937')
 METRICS = {
-    'nodes': 'Nombre de nœuds', 'edges': 'Nombre d’arêtes',
-    'components': 'β₀ · composantes connexes', 'cycle_rank': 'β₁ · cycles indépendants',
-    'edges_per_node': 'Arêtes / nœuds', 'cycle_rank_per_node': 'β₁ / nœuds',
-    'avg_degree': 'Degré moyen', 'degree_cv': 'Hétérogénéité des degrés (CV)',
-    'max_degree': 'Degré maximal', 'density': 'Densité',
-    'clustering': 'Clustering local moyen',
-    'largest_component_fraction': 'Part dans la composante principale',
-    'bridge_fraction': 'Proportion d’arêtes ponts',
-    'triangles_per_node': 'Triangles / nœuds', 'frac_in_2core': 'Part dans le 2-core',
-    'isolated_fraction': 'Proportion de nœuds isolés',
-    'is_connected': 'Graphe connexe (0/1)', 'is_forest': 'Graphe sans cycle (0/1)',
+    'nodes': 'Number of nodes', 'edges': 'Number of edges',
+    'components': 'β₀ · connected components', 'cycle_rank': 'β₁ · independent cycles',
+    'edges_per_node': 'Edges / nodes', 'cycle_rank_per_node': 'β₁ / nodes',
+    'avg_degree': 'Mean degree', 'degree_cv': 'Degree variability (CV)',
+    'max_degree': 'Maximum degree', 'density': 'Density',
+    'clustering': 'Mean local clustering',
+    'largest_component_fraction': 'Fraction of nodes in the largest component',
+    'bridge_fraction': 'Fraction of bridge edges',
+    'triangles_per_node': 'Triangles / nodes', 'frac_in_2core': 'Fraction of nodes in the 2-core',
+    'isolated_fraction': 'Fraction of isolated nodes',
+    'is_connected': 'Connected graph (0/1)', 'is_forest': 'Acyclic graph (0/1)',
 }
 SIZE_METRICS = list(METRICS)[:6]
 LOCAL_METRICS = ['degree_cv', 'max_degree', 'density', 'clustering',
@@ -46,34 +46,34 @@ CLASS_METRICS = ['nodes', 'components', 'cycle_rank_per_node', 'avg_degree',
 # is inferred by matching published per-class sizes; the asterisk is explained
 # in README.md and on the affected figures, rather than presented as metadata.
 CLASS_NAMES = {
-    'CIFAR10': dict(enumerate(('Avion', 'Voiture', 'Oiseau', 'Chat', 'Cerf',
-                             'Chien', 'Grenouille', 'Cheval', 'Bateau', 'Camion'))),
-    'REDDIT-BINARY': {-1: 'Questions-réponses*', 1: 'Discussions*'},
+    'CIFAR10': dict(enumerate(('Airplane', 'Automobile', 'Bird', 'Cat', 'Deer',
+                             'Dog', 'Frog', 'Horse', 'Ship', 'Truck'))),
+    'REDDIT-BINARY': {-1: 'Questions and answers*', 1: 'Discussions*'},
 }
 PLOT_TEXT = {
-    'nodes': ('Taille du graphe', 'Nombre de nœuds'),
-    'edges': ('Connexions du graphe', 'Nombre d’arêtes'),
-    'components': ('Groupes déconnectés', 'Nombre de composantes connexes (β₀)'),
-    'cycle_rank': ('Cycles indépendants', 'Nombre de cycles indépendants (β₁)'),
-    'edges_per_node': ('Connexions rapportées à la taille', 'Nombre d’arêtes / nombre de nœuds'),
-    'cycle_rank_per_node': ('Cycles rapportés à la taille', 'Cycles indépendants / nombre de nœuds\n(β₁ / nombre de nœuds)'),
-    'degree_cv': ('Inégalité du nombre de voisins', 'Écart-type / moyenne des degrés\n(sans unité)'),
-    'max_degree': ('Nœud le plus connecté', 'Nombre maximal de voisins'),
-    'avg_degree': ('Nombre moyen de voisins', 'Voisins par nœud, en moyenne'),
-    'density': ('Densité des connexions', 'Arêtes présentes / arêtes possibles (%)'),
-    'clustering': ('Connexions entre voisins', 'Clustering local moyen\n(exprimé en %)'),
-    'largest_component_fraction': ('Taille du plus grand groupe connecté', 'Nœuds dans la plus grande composante\n(% des nœuds du graphe)'),
-    'bridge_fraction': ('Connexions dont dépend la cohésion', 'Arêtes dont le retrait déconnecte le graphe\n(% des arêtes du graphe)'),
+    'nodes': ('Graph size', 'Number of nodes'),
+    'edges': ('Graph connections', 'Number of edges'),
+    'components': ('Connected components', 'Number of connected components (β₀)'),
+    'cycle_rank': ('Independent cycles', 'Number of independent cycles (β₁)'),
+    'edges_per_node': ('Connections relative to graph size', 'Number of edges / number of nodes'),
+    'cycle_rank_per_node': ('Cycles relative to graph size', 'Independent cycles / number of nodes\n(β₁ / number of nodes)'),
+    'degree_cv': ('Variation in neighbor counts', 'Standard deviation / mean degree\n(dimensionless)'),
+    'max_degree': ('Most connected node', 'Maximum number of neighbors'),
+    'avg_degree': ('Mean number of neighbors', 'Neighbors per node, on average'),
+    'density': ('Connection density', 'Present edges / possible edges (%)'),
+    'clustering': ('Connections between neighbors', 'Mean local clustering\n(expressed as %)'),
+    'largest_component_fraction': ('Size of the largest connected component', 'Nodes in the largest component\n(% of graph nodes)'),
+    'bridge_fraction': ('Connections that hold components together', 'Edges whose removal creates an extra component\n(% of graph edges)'),
 }
 PERCENT_METRICS = {'density', 'clustering', 'largest_component_fraction', 'bridge_fraction'}
-REDDIT_MAPPING_NOTE = '* Noms associés aux codes par recoupement statistique avec la littérature ; détails dans README.md.'
+REDDIT_MAPPING_NOTE = '* Names matched to label codes using published graph statistics; see README.md for details.'
 FIGURES = [
-    ('01_taille_topologie.png', 'Taille et topologie'),
-    ('02_structure_locale.png', 'Structure locale'),
-    ('03_distributions.png', 'Distributions comparées'),
-    ('04_reddit_par_classe.png', 'REDDIT : comparaison entre classes'),
-    ('05_cifar10_par_classe.png', 'CIFAR10 : comparaison entre classes'),
-    ('06_classes.png', 'Répartition des labels de graphes'),
+    ('01_topology_analysis.png', 'Size and topology'),
+    ('02_local_structure.png', 'Local structure'),
+    ('03_distributions.png', 'Distribution comparison'),
+    ('04_reddit_struct_per_class.png', 'REDDIT: comparison across classes'),
+    ('05_cifar10_struct_per_class.png', 'CIFAR10: comparison across classes'),
+    ('06_all_classes.png', 'Graph class distribution'),
 ]
 
 
@@ -184,7 +184,7 @@ def load_cifar(root, limit, rng, split):
             candidates.append((float(priority[i]), (f'{current}:{i}', current, int(labels[i]), n, edges)))
         if limit:
             candidates = sorted(candidates, key=lambda item: item[0])[:limit]
-        print(f'  CIFAR10 {current}: {n_graphs} graphes disponibles', flush=True)
+        print(f'  CIFAR10 {current}: {n_graphs} graphs available', flush=True)
         del data, tensors, slices
     graphs = [graph for _, graph in sorted(candidates, key=lambda item: item[1][0])]
     return graphs, {'available_graphs': total, 'version': 'GNNBenchmark superpixel graphs',
@@ -245,7 +245,7 @@ def display_values(frame, metric):
 
 
 def class_name(dataset, label):
-    return CLASS_NAMES[dataset].get(int(label), f'Code {label} (nom inconnu)')
+    return CLASS_NAMES[dataset].get(int(label), f'Code {label} (name unknown)')
 
 
 def format_metric_axis(ax, metric, direction):
@@ -268,20 +268,20 @@ def boxplots(plt, frame, metrics, output, filename, dataset=None):
     fig, axes = plt.subplots(2, 3, figsize=(18, 11))
     if dataset is None:
         groups = [frame[frame.dataset == name] for name in DATASETS]
-        ticks = [f'{name}\n{len(g):,} graphes'.replace(',', ' ') for name, g in zip(DATASETS, groups)]
+        ticks = [f'{name}\n{len(g):,} graphs'.replace(',', ' ') for name, g in zip(DATASETS, groups)]
         colors = COLORS
-        title = 'REDDIT et CIFAR10 · ' + ('taille et topologie' if metrics == SIZE_METRICS else 'structure locale')
-        xlabel = 'Jeu de données (effectif analysé)'
+        title = 'REDDIT and CIFAR10 · ' + ('size and topology' if metrics == SIZE_METRICS else 'local structure')
+        xlabel = 'Dataset (number of graphs analyzed)'
     else:
         selected = frame[frame.dataset == dataset]
         labels = sorted(selected.label.unique())
         groups = [selected[selected.label == label] for label in labels]
         ticks = [class_name(dataset, label) for label in labels]
         if dataset == 'REDDIT-BINARY':
-            ticks = [f'{name}\n{len(g):,} graphes'.replace(',', ' ') for name, g in zip(ticks, groups)]
+            ticks = [f'{name}\n{len(g):,} graphs'.replace(',', ' ') for name, g in zip(ticks, groups)]
         colors = [COLORS[DATASETS.index(dataset)]] * len(groups)
-        title = f'{dataset} · structure selon la catégorie du graphe'
-        xlabel = 'Objet représenté dans l’image' if dataset == 'CIFAR10' else 'Type de communauté du fil Reddit'
+        title = f'{dataset} · structure by graph class'
+        xlabel = 'Object shown in the image' if dataset == 'CIFAR10' else 'Community type of the Reddit thread'
     any_log = False
     for ax, metric in zip(axes.flat, metrics):
         arrays = [display_values(g, metric) for g in groups]
@@ -296,7 +296,7 @@ def boxplots(plt, frame, metrics, output, filename, dataset=None):
         if (metric in {'nodes', 'edges', 'components', 'cycle_rank', 'max_degree'}
                 and values.max() / max(values.min(), 1) >= 10):
             log_ticks(ax, values, 'y')
-            ax.set_ylabel(PLOT_TEXT[metric][1] + '\n(échelle logarithmique adaptée au zéro)', fontsize=10)
+            ax.set_ylabel(PLOT_TEXT[metric][1] + '\n(logarithmic scale allowing zero)', fontsize=10)
             any_log = True
         if metric in {'largest_component_fraction', 'bridge_fraction'}:
             ax.set_ylim(-2, 102)
@@ -309,13 +309,13 @@ def boxplots(plt, frame, metrics, output, filename, dataset=None):
         ax.set_xlabel(xlabel, fontsize=10, labelpad=8)
         if dataset == 'CIFAR10':
             plt.setp(ax.get_xticklabels(), rotation=40, ha='right', fontsize=9)
-    notes = ['Trait : médiane · boîte : moitié centrale des graphes · points : graphes aux valeurs extrêmes.']
+    notes = ['Line: median · box: middle 50% of graphs · dots: graphs beyond the whiskers.']
     if any_log:
-        notes.append('Axes logarithmiques : grandes quantités comprimées ; les graduations indiquent les quantités réelles.')
+        notes.append('Logarithmic axes: large quantities are compressed; tick labels show the actual quantities.')
     if dataset == 'REDDIT-BINARY':
         notes.append(REDDIT_MAPPING_NOTE)
     if dataset == 'CIFAR10':
-        notes.append('Un graphe représente une image ; ses nœuds représentent des groupes de pixels. Effectifs par catégorie : figure 06.')
+        notes.append('Each graph represents an image; its nodes represent groups of pixels. Counts per class: figure 06.')
     finish_plot(plt, fig, output, filename, title, '\n'.join(notes))
 
 
@@ -333,19 +333,19 @@ def histograms(plt, frame, output):
             bins = np.expm1(np.linspace(np.log1p(pooled.min()), np.log1p(pooled.max()), 26))
             bins[0], bins[-1] = pooled.min(), np.nextafter(pooled.max(), np.inf)
             log_ticks(ax, pooled, 'x')
-            ax.set_xlabel('Nombre de nœuds\n(échelle logarithmique adaptée au zéro)', fontsize=10)
+            ax.set_xlabel('Number of nodes\n(logarithmic scale allowing zero)', fontsize=10)
         else:
             bins = np.linspace(pooled.min(), pooled.max(), 26) if np.ptp(pooled) else [pooled[0] - .5, pooled[0] + .5]
         for name, color, v in zip(DATASETS, COLORS, arrays):
             ax.hist(v, bins=bins, weights=np.full(len(v), 100 / len(v)),
                     histtype='step', linewidth=2, color=color, label=name)
-        ax.set_ylabel('Pourcentage des graphes', fontsize=10)
+        ax.set_ylabel('Percentage of graphs', fontsize=10)
         ax.yaxis.set_major_formatter(PercentFormatter(xmax=100, decimals=0))
         ax.grid(axis='y', alpha=.18)
     axes.flat[0].legend(frameon=False, fontsize=10)
-    finish_plot(plt, fig, output, '03_distributions.png', 'Comment les propriétés se répartissent-elles parmi les graphes ?',
-                'Hauteur : part des graphes dans chaque intervalle horizontal ; chaque couleur totalise 100 %.\n'
-                'Mêmes intervalles pour les deux datasets. Axe logarithmique du nombre de nœuds : lire les graduations.')
+    finish_plot(plt, fig, output, '03_distributions.png', 'How are properties distributed across graphs?',
+                'Height: percentage of graphs in each horizontal interval; percentages sum to 100% for each color.\n'
+                'Both datasets use the same intervals. Logarithmic node-count axis: read the tick labels.')
 
 
 def class_counts_plot(plt, frame, output):
@@ -355,59 +355,66 @@ def class_counts_plot(plt, frame, output):
         counts = frame.loc[frame.dataset == name, 'label'].value_counts().sort_index()
         names = [class_name(name, label) for label in counts.index]
         bars = ax.bar(names, 100 * counts / counts.sum(), color=color, alpha=.8)
-        ax.bar_label(bars, labels=[f'{v} graphes' for v in counts], padding=3, fontsize=9)
-        xlabel = 'Objet représenté dans l’image' if name == 'CIFAR10' else 'Type de communauté du fil Reddit'
-        ax.set(title=name, xlabel=xlabel, ylabel='Pourcentage des graphes')
+        ax.bar_label(bars, labels=[f'{v}\ngraphs' for v in counts], padding=3, fontsize=9)
+        xlabel = 'Object shown in the image' if name == 'CIFAR10' else 'Community type of the Reddit thread'
+        ax.set(title=name, xlabel=xlabel, ylabel='Percentage of graphs')
         ax.yaxis.set_major_formatter(PercentFormatter(xmax=100, decimals=0))
         ax.set_ylim(0, max(100 * counts / counts.sum()) * 1.25)
         ax.grid(axis='y', alpha=.18)
         ax.set_axisbelow(True)
         if name == 'CIFAR10':
             plt.setp(ax.get_xticklabels(), rotation=40, ha='right', fontsize=10)
-    finish_plot(plt, fig, output, '06_classes.png', 'Quelles catégories les modèles doivent-ils reconnaître ?',
-                'Une catégorie concerne le graphe entier : type de communauté Reddit ou objet dans une image CIFAR10.\n'
+    finish_plot(plt, fig, output, '06_all_classes.png', 'Which classes should the models recognize?',
+                'Each class describes the whole graph: a Reddit community type or an object in a CIFAR10 image.\n'
                 + REDDIT_MAPPING_NOTE)
 
 
 def write_gallery(output, frame, metadata):
     """Write a local gallery explaining definitions, sampling, and limitations."""
     display = frame.groupby('dataset')[SIZE_METRICS].median().rename(columns=METRICS)
-    counts = ' · '.join(f"{name} : {metadata['datasets'][name]['selected_graphs']:,} / "
-                        f"{metadata['datasets'][name]['available_graphs']:,} graphes" for name in DATASETS)
-    content = ["<!doctype html><html lang='fr'><meta charset='utf-8'>",
+    counts = ' · '.join(f"{name}: {metadata['datasets'][name]['selected_graphs']:,} / "
+                        f"{metadata['datasets'][name]['available_graphs']:,} graphs" for name in DATASETS)
+    content = ["<!doctype html><html lang='en'><meta charset='utf-8'>",
                "<meta name='viewport' content='width=device-width,initial-scale=1'>",
-               '<title>REDDIT et CIFAR10 — statistiques des graphes</title>',
+               '<title>REDDIT and CIFAR10 — graph statistics</title>',
                '<style>body{font:16px/1.6 system-ui;color:#172033;background:#f5f7fa;margin:0 auto;max-width:1200px;padding:28px}'
                'h1,h2{line-height:1.2}figure{background:white;padding:16px;margin:28px 0;border-radius:12px}'
                'img{width:100%;height:auto}a{color:#147d92}table{border-collapse:collapse;width:100%;background:white;font-size:14px}'
                'td,th{padding:9px;text-align:right;border-bottom:1px solid #dce2e9}.scroll{overflow-x:auto}</style>',
-               '<h1>REDDIT et CIFAR10</h1><p>Comparaison descriptive des graphes, sans entraînement.</p>',
+               '<h1>REDDIT and CIFAR10</h1><p>Descriptive comparison of graphs, without model training.</p>',
                f'<p><strong>{html.escape(counts)}</strong></p>',
-               f"<p>Échantillonnage uniforme sans remise, seed {metadata['seed']}. "
-               f"CIFAR10 : partitions {html.escape(metadata['cifar_split'])} ; all = train + validation + test. REDDIT : version nettoyée.</p>",
-               "<p><a href='graph_stats.csv'>Données par graphe</a> · <a href='summary.csv'>Statistiques par dataset</a> · "
-               "<a href='summary_by_class.csv'>Statistiques par classe</a> · <a href='manifest.json'>Provenance</a></p>",
-               "<h2>Médianes des graphes analysés</h2><div class='scroll'>",
+               f"<p>Uniform sampling without replacement, seed {metadata['seed']}. "
+               f"CIFAR10 splits: {html.escape(metadata['cifar_split'])}; all = train + validation + test. REDDIT: cleaned version.</p>",
+               "<p><a href='README.md'>Reading guide and class names</a> · "
+               "<a href='graph_stats.csv'>Per-graph data</a> · <a href='summary.csv'>Statistics by dataset</a> · "
+               "<a href='summary_by_class.csv'>Statistics by class</a> · <a href='manifest.json'>Provenance</a></p>",
+               "<h2>Medians across the analyzed graphs</h2><div class='scroll'>",
                display.to_html(float_format=lambda x: f'{x:.3g}', border=0), '</div>',
-               '<h2>Interprétation</h2><ul>',
-               '<li>Comparer les distributions entre datasets, puis entre classes au sein de chaque dataset. '
-               'Une différence entre datasets ne prouve pas qu’une propriété explique les gains de TOGL.</li>',
-               '<li>Les classes ne se correspondent pas entre datasets. REDDIT fournit des labels de graphes, pas de nœuds. '
-               'Le degré normalisé sert d’entrée dans la reproduction ; CIFAR10 possède des attributs continus de superpixels.</li>',
-               '<li>β₀ compte les composantes ; β₁ = arêtes − nœuds + β₀ compte les cycles indépendants. '
-               'β₂ est nul pour ces graphes sans surfaces. Ces nombres ne décrivent pas les filtrations apprises par TOGL.</li>',
-               '<li>Le degré moyen vaut 2 × arêtes/nœuds. β₁/nœuds = arêtes/nœuds − 1 + β₀/nœuds : '
-               'ces statistiques ne sont pas des informations indépendantes.</li>',
-               '<li>Les domaines, attributs, tailles et nombres de classes diffèrent. Les partitions sont regroupées par défaut. '
-               'Cette analyse est exploratoire ; elle ne constitue pas une évaluation prédictive sur un test indépendant.</li>',
-               '<li>Un pont est une arête dont la suppression augmente le nombre de composantes. Le 2-core est obtenu '
-               'en retirant les nœuds de degré inférieur à deux, de manière répétée. CV = écart-type des degrés / degré moyen.</li>',
-               '<li>Arêtes non orientées et uniques, boucles supprimées, nœuds isolés conservés. '
-               'Clustering nul pour les nœuds de degré inférieur à deux ; proportion de ponts fixée à zéro sans arêtes. '
-               'Les valeurs extrêmes restent visibles.</li></ul>',
-               '<p>Reproduire : <code>uv run python src/graph_stats.py</code>. '
-               'Options : <code>--max-graphs 3000 --seed 0 --cifar-split all</code> ; '
-               '<code>--max-graphs 0</code> analyse tous les graphes disponibles.</p>']
+               '<h2>Interpretation</h2><ul>',
+               '<li><strong>Classes:</strong> CIFAR10: airplane, automobile, bird, cat, deer, dog, frog, horse, ship, truck. '
+               'REDDIT: questions and answers* and discussions*. REDDIT names are matched to label codes using '
+               'published graph statistics, not a class legend supplied with the local files (see the guide).</li>',
+               '<li><strong>Axes:</strong> each numeric axis states the measured quantity. On logarithmic axes, '
+               'large values are compressed, but tick labels show the actual quantities. '
+               'In the distributions, height indicates the percentage of graphs in each interval.</li>',
+               '<li>Compare distributions across datasets, then across classes within each dataset. '
+               'A difference between datasets does not prove that a property explains the gains from TOGL.</li>',
+               '<li>Classes do not correspond across datasets. REDDIT provides graph labels, not node labels. '
+               'The reproduction uses normalized degree as input; CIFAR10 has continuous superpixel attributes.</li>',
+               '<li>β₀ counts components; β₁ = edges − nodes + β₀ counts independent cycles. '
+               'β₂ is zero for these graphs without surfaces. These numbers do not describe the filtrations learned by TOGL.</li>',
+               '<li>Mean degree equals 2 × edges/nodes. β₁/nodes = edges/nodes − 1 + β₀/nodes: '
+               'these statistics are not independent pieces of information.</li>',
+               '<li>Domains, attributes, sizes, and numbers of classes differ. Splits are pooled by default. '
+               'This analysis is exploratory; it is not a predictive evaluation on an independent test set.</li>',
+               '<li>A bridge is an edge whose removal increases the number of components. The 2-core is obtained '
+               'by repeatedly removing nodes of degree less than two. CV = degree standard deviation / mean degree.</li>',
+               '<li>Edges are undirected and unique; self-loops are removed and isolated nodes retained. '
+               'Clustering is zero for nodes of degree less than two; the bridge fraction is set to zero for graphs without edges. '
+               'Extreme values remain visible.</li></ul>',
+               '<p>Reproduce: <code>uv run python src/graph_stats.py</code>. '
+               'Options: <code>--max-graphs 3000 --seed 0 --cifar-split all</code>; '
+               '<code>--max-graphs 0</code> analyzes all available graphs.</p>']
     for filename, title in FIGURES:
         content.append(f"<figure><h2>{title}</h2><a href='{filename}'><img src='{filename}' alt='{title}'></a></figure>")
     content.append('</html>')
@@ -430,7 +437,7 @@ def main():
                 'graph_representation': 'undirected simple graph; isolated vertices retained', 'datasets': {}}
     rows = []
     for name in DATASETS:
-        print(f'Chargement de {name}…', flush=True)
+        print(f'Loading {name}…', flush=True)
         rng = np.random.default_rng(args.seed)
         if name == 'REDDIT-BINARY':
             graphs, info = load_reddit(args.data_root, args.max_graphs, rng)
@@ -443,7 +450,7 @@ def main():
             rows.append(dict(dataset=name, graph_id=graph_id, split=split, label=label,
                              **graph_stats(n, edges)))
             if (i + 1) % 500 == 0 or i + 1 == len(graphs):
-                print(f'  {name}: {i + 1}/{len(graphs)} graphes analysés', flush=True)
+                print(f'  {name}: {i + 1}/{len(graphs)} graphs analyzed', flush=True)
         del graphs
     frame = pd.DataFrame(rows)
     frame.to_csv(args.output / 'graph_stats.csv', index=False)
@@ -453,14 +460,14 @@ def main():
                                     ('numpy', 'pandas', 'igraph', 'torch', 'torch-geometric', 'matplotlib')}
     (args.output / 'manifest.json').write_text(json.dumps(metadata, indent=2) + '\n', encoding='utf-8')
     plt = plotting()
-    boxplots(plt, frame, SIZE_METRICS, args.output, '01_taille_topologie.png')
-    boxplots(plt, frame, LOCAL_METRICS, args.output, '02_structure_locale.png')
+    boxplots(plt, frame, SIZE_METRICS, args.output, '01_topology_analysis.png')
+    boxplots(plt, frame, LOCAL_METRICS, args.output, '02_local_structure.png')
     histograms(plt, frame, args.output)
-    boxplots(plt, frame, CLASS_METRICS, args.output, '04_reddit_par_classe.png', 'REDDIT-BINARY')
-    boxplots(plt, frame, CLASS_METRICS, args.output, '05_cifar10_par_classe.png', 'CIFAR10')
+    boxplots(plt, frame, CLASS_METRICS, args.output, '04_reddit_struct_per_class.png', 'REDDIT-BINARY')
+    boxplots(plt, frame, CLASS_METRICS, args.output, '05_cifar10_struct_per_class.png', 'CIFAR10')
     class_counts_plot(plt, frame, args.output)
     write_gallery(args.output, frame, metadata)
-    print(f"Résultats : {args.output.resolve() / 'index.html'}", flush=True)
+    print(f"Results: {args.output.resolve() / 'index.html'}", flush=True)
 
 
 if __name__ == '__main__':

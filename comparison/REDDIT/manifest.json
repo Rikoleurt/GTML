@@ -1,0 +1,101 @@
+{
+  "seed": 0,
+  "max_graphs_per_dataset": 3000,
+  "cifar_split": "all",
+  "sampling": "uniform without replacement",
+  "graph_representation": "undirected simple graph; isolated vertices retained",
+  "datasets": {
+    "REDDIT-BINARY": {
+      "available_graphs": 1998,
+      "version": "TU cleaned",
+      "sources": [
+        {
+          "path": "/Users/condreajason/Repositories/GTML/data/REDDIT-BINARY/REDDIT-BINARY/raw_cleaned/REDDIT-BINARY_graph_indicator.txt",
+          "bytes": 3748680,
+          "modified_ns": 1795087318000000000
+        },
+        {
+          "path": "/Users/condreajason/Repositories/GTML/data/REDDIT-BINARY/REDDIT-BINARY/raw_cleaned/REDDIT-BINARY_graph_labels.txt",
+          "bytes": 4996,
+          "modified_ns": 1795087392000000000
+        },
+        {
+          "path": "/Users/condreajason/Repositories/GTML/data/REDDIT-BINARY/REDDIT-BINARY/raw_cleaned/REDDIT-BINARY_A.txt",
+          "bytes": 58667676,
+          "modified_ns": 1795087364000000000
+        }
+      ],
+      "label_counts_available": {
+        "-1": 1000,
+        "1": 998
+      },
+      "node_features": "No native node labels; reproduction uses normalized degree.",
+      "selected_graphs": 1998,
+      "label_counts_selected": {
+        "-1": 1000,
+        "1": 998
+      }
+    },
+    "CIFAR10": {
+      "available_graphs": 60000,
+      "version": "GNNBenchmark superpixel graphs",
+      "sources": [
+        {
+          "path": "/Users/condreajason/Repositories/GTML/data/CIFAR10/CIFAR10/raw/CIFAR10_train.pt",
+          "bytes": 955102861,
+          "modified_ns": 1795087726000000000,
+          "split": "train",
+          "graphs": 45000
+        },
+        {
+          "path": "/Users/condreajason/Repositories/GTML/data/CIFAR10/CIFAR10/raw/CIFAR10_val.pt",
+          "bytes": 106067761,
+          "modified_ns": 1795087658000000000,
+          "split": "val",
+          "graphs": 5000
+        },
+        {
+          "path": "/Users/condreajason/Repositories/GTML/data/CIFAR10/CIFAR10/raw/CIFAR10_test.pt",
+          "bytes": 212154601,
+          "modified_ns": 1795087608000000000,
+          "split": "test",
+          "graphs": 10000
+        }
+      ],
+      "label_counts_available": {
+        "0": 6000,
+        "1": 6000,
+        "2": 6000,
+        "3": 6000,
+        "4": 6000,
+        "5": 6000,
+        "6": 6000,
+        "7": 6000,
+        "8": 6000,
+        "9": 6000
+      },
+      "node_features": "Continuous superpixel features and positions, not node class labels.",
+      "selected_graphs": 3000,
+      "label_counts_selected": {
+        "0": 320,
+        "1": 276,
+        "2": 314,
+        "3": 287,
+        "4": 299,
+        "5": 295,
+        "6": 295,
+        "7": 313,
+        "8": 300,
+        "9": 301
+      }
+    }
+  },
+  "package_versions": {
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "igraph": "1.0.0",
+    "torch": "2.8.0",
+    "torch-geometric": "2.6.1",
+    "matplotlib": "3.9.4"
+  }
+}

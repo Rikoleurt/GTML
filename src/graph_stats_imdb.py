@@ -72,12 +72,12 @@ PLOT_TEXT = {
 PERCENT_METRICS = {'density', 'clustering', 'largest_component_fraction', 'bridge_fraction'}
 IMDB_MAPPING_NOTE = 'IMDB : classes numériques réindexées selon les labels source ; genres non attribués.'
 FIGURES = [
-    ('01_taille_topologie.png', 'Taille et topologie'),
-    ('02_structure_locale.png', 'Structure locale'),
+    ('01_topology_analysis.png', 'Taille et topologie'),
+    ('02_local_structure.png', 'Structure locale'),
     ('03_distributions.png', 'Distributions comparées'),
     ('04_imdb_par_classe.png', 'IMDB : comparaison entre classes'),
-    ('05_cifar10_par_classe.png', 'CIFAR10 : comparaison entre classes'),
-    ('06_classes.png', 'Répartition des labels de graphes'),
+    ('05_cifar10_struct_per_class.png', 'CIFAR10 : comparaison entre classes'),
+    ('06_all_classes.png', 'Répartition des labels de graphes'),
 ]
 
 
@@ -397,7 +397,7 @@ def class_counts_plot(plt, frame, output):
         ax.set_axisbelow(True)
         if name == 'CIFAR10':
             plt.setp(ax.get_xticklabels(), rotation=40, ha='right', fontsize=10)
-    finish_plot(plt, fig, output, '06_classes.png', 'Quelles catégories les modèles doivent-ils reconnaître ?',
+    finish_plot(plt, fig, output, '06_all_classes.png', 'Quelles catégories les modèles doivent-ils reconnaître ?',
                 'Une catégorie concerne le graphe entier : classe du réseau d’acteurs IMDB ou objet dans une image CIFAR10.\n'
                 + IMDB_MAPPING_NOTE)
 
@@ -505,11 +505,11 @@ def main():
                                     ('numpy', 'pandas', 'igraph', 'torch', 'torch-geometric', 'matplotlib')}
     (args.output / 'manifest.json').write_text(json.dumps(metadata, indent=2) + '\n', encoding='utf-8')
     plt = plotting()
-    boxplots(plt, frame, SIZE_METRICS, args.output, '01_taille_topologie.png')
-    boxplots(plt, frame, LOCAL_METRICS, args.output, '02_structure_locale.png')
+    boxplots(plt, frame, SIZE_METRICS, args.output, '01_topology_analysis.png')
+    boxplots(plt, frame, LOCAL_METRICS, args.output, '02_local_structure.png')
     histograms(plt, frame, args.output)
     boxplots(plt, frame, CLASS_METRICS, args.output, '04_imdb_par_classe.png', 'IMDB-BINARY')
-    boxplots(plt, frame, CLASS_METRICS, args.output, '05_cifar10_par_classe.png', 'CIFAR10')
+    boxplots(plt, frame, CLASS_METRICS, args.output, '05_cifar10_struct_per_class.png', 'CIFAR10')
     class_counts_plot(plt, frame, args.output)
     write_gallery(args.output, frame, metadata)
     print(f"Résultats : {args.output.resolve() / 'index.html'}", flush=True)

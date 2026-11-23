@@ -1,0 +1,70 @@
+<!doctype html><html lang='en'><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>REDDIT and CIFAR10 — graph statistics</title>
+<style>body{font:16px/1.6 system-ui;color:#172033;background:#f5f7fa;margin:0 auto;max-width:1200px;padding:28px}h1,h2{line-height:1.2}figure{background:white;padding:16px;margin:28px 0;border-radius:12px}img{width:100%;height:auto}a{color:#147d92}table{border-collapse:collapse;width:100%;background:white;font-size:14px}td,th{padding:9px;text-align:right;border-bottom:1px solid #dce2e9}.scroll{overflow-x:auto}</style>
+<h1>REDDIT and CIFAR10</h1><p>Descriptive comparison of graphs, without model training.</p>
+<p><strong>REDDIT-BINARY: 1,998 / 1,998 graphs · CIFAR10: 3,000 / 60,000 graphs</strong></p>
+<p>Uniform sampling without replacement, seed 0. CIFAR10 splits: all; all = train + validation + test. REDDIT: cleaned version.</p>
+<p><a href='README.md'>Reading guide and class names</a> · <a href='graph_stats.csv'>Per-graph data</a> · <a href='summary.csv'>Statistics by dataset</a> · <a href='summary_by_class.csv'>Statistics by class</a> · <a href='manifest.json'>Provenance</a></p>
+<h2>Medians across the analyzed graphs</h2><div class='scroll'>
+<table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Number of nodes</th>
+      <th>Number of edges</th>
+      <th>β₀ · connected components</th>
+      <th>β₁ · independent cycles</th>
+      <th>Edges / nodes</th>
+      <th>β₁ / nodes</th>
+    </tr>
+    <tr>
+      <th>dataset</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>CIFAR10</th>
+      <td>118</td>
+      <td>567</td>
+      <td>1</td>
+      <td>449</td>
+      <td>4.8</td>
+      <td>3.81</td>
+    </tr>
+    <tr>
+      <th>REDDIT-BINARY</th>
+      <td>305</td>
+      <td>379</td>
+      <td>2</td>
+      <td>45</td>
+      <td>1.14</td>
+      <td>0.155</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<h2>Interpretation</h2><ul>
+<li><strong>Classes:</strong> CIFAR10: airplane, automobile, bird, cat, deer, dog, frog, horse, ship, truck. REDDIT: questions and answers* and discussions*. REDDIT names are matched to label codes using published graph statistics, not a class legend supplied with the local files (see the guide).</li>
+<li><strong>Axes:</strong> each numeric axis states the measured quantity. On logarithmic axes, large values are compressed, but tick labels show the actual quantities. In the distributions, height indicates the percentage of graphs in each interval.</li>
+<li>Compare distributions across datasets, then across classes within each dataset. A difference between datasets does not prove that a property explains the gains from TOGL.</li>
+<li>Classes do not correspond across datasets. REDDIT provides graph labels, not node labels. The reproduction uses normalized degree as input; CIFAR10 has continuous superpixel attributes.</li>
+<li>β₀ counts components; β₁ = edges − nodes + β₀ counts independent cycles. β₂ is zero for these graphs without surfaces. These numbers do not describe the filtrations learned by TOGL.</li>
+<li>Mean degree equals 2 × edges/nodes. β₁/nodes = edges/nodes − 1 + β₀/nodes: these statistics are not independent pieces of information.</li>
+<li>Domains, attributes, sizes, and numbers of classes differ. Splits are pooled by default. This analysis is exploratory; it is not a predictive evaluation on an independent test set.</li>
+<li>A bridge is an edge whose removal increases the number of components. The 2-core is obtained by repeatedly removing nodes of degree less than two. CV = degree standard deviation / mean degree.</li>
+<li>Edges are undirected and unique; self-loops are removed and isolated nodes retained. Clustering is zero for nodes of degree less than two; the bridge fraction is set to zero for graphs without edges. Extreme values remain visible.</li></ul>
+<p>Reproduce: <code>uv run python src/graph_stats.py</code>. Options: <code>--max-graphs 3000 --seed 0 --cifar-split all</code>; <code>--max-graphs 0</code> analyzes all available graphs.</p>
+<figure><h2>Size and topology</h2><a href='01_topology_analysis.png'><img src='01_topology_analysis.png' alt='Size and topology'></a></figure>
+<figure><h2>Local structure</h2><a href='02_local_structure.png'><img src='02_local_structure.png' alt='Local structure'></a></figure>
+<figure><h2>Distribution comparison</h2><a href='03_distributions.png'><img src='03_distributions.png' alt='Distribution comparison'></a></figure>
+<figure><h2>REDDIT: comparison across classes</h2><a href='04_reddit_struct_per_class.png'><img src='04_reddit_struct_per_class.png' alt='REDDIT: comparison across classes'></a></figure>
+<figure><h2>CIFAR10: comparison across classes</h2><a href='05_cifar10_struct_per_class.png'><img src='05_cifar10_struct_per_class.png' alt='CIFAR10: comparison across classes'></a></figure>
+<figure><h2>Graph class distribution</h2><a href='06_all_classes.png'><img src='06_all_classes.png' alt='Graph class distribution'></a></figure>
+</html>
