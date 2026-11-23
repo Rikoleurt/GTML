@@ -1,0 +1,105 @@
+{
+  "seed": 0,
+  "max_graphs_per_dataset": 3000,
+  "cifar_split": "all",
+  "sampling": "uniform without replacement",
+  "graph_representation": "undirected simple graph; isolated vertices retained",
+  "datasets": {
+    "IMDB-BINARY": {
+      "available_graphs": 1000,
+      "version": "Local TU full (DGL archive)",
+      "sources": [
+        {
+          "path": "/home/alexandre/.dgl/IMDB-BINARY/IMDB-BINARY/IMDB-BINARY_graph_indicator.txt",
+          "bytes": 76924,
+          "modified_ns": 1795446649279481217
+        },
+        {
+          "path": "/home/alexandre/.dgl/IMDB-BINARY/IMDB-BINARY/IMDB-BINARY_graph_labels.txt",
+          "bytes": 2000,
+          "modified_ns": 1795446649278612093
+        },
+        {
+          "path": "/home/alexandre/.dgl/IMDB-BINARY/IMDB-BINARY/IMDB-BINARY_A.txt",
+          "bytes": 4596012,
+          "modified_ns": 1795446649330481511
+        }
+      ],
+      "label_counts_available": {
+        "0": 500,
+        "1": 500
+      },
+      "source_label_to_code": {
+        "0": 0,
+        "1": 1
+      },
+      "node_features": "Structural analysis only; IMDB features are not used.",
+      "selected_graphs": 1000,
+      "label_counts_selected": {
+        "0": 500,
+        "1": 500
+      }
+    },
+    "CIFAR10": {
+      "available_graphs": 60000,
+      "version": "GNNBenchmark superpixel graphs",
+      "sources": [
+        {
+          "path": "/home/alexandre/GTML/data/CIFAR10/CIFAR10/raw/CIFAR10_train.pt",
+          "bytes": 955102861,
+          "modified_ns": 1795449518876656441,
+          "split": "train",
+          "graphs": 45000
+        },
+        {
+          "path": "/home/alexandre/GTML/data/CIFAR10/CIFAR10/raw/CIFAR10_val.pt",
+          "bytes": 106067761,
+          "modified_ns": 1795449510817685963,
+          "split": "val",
+          "graphs": 5000
+        },
+        {
+          "path": "/home/alexandre/GTML/data/CIFAR10/CIFAR10/raw/CIFAR10_test.pt",
+          "bytes": 212154601,
+          "modified_ns": 1795449512144681102,
+          "split": "test",
+          "graphs": 10000
+        }
+      ],
+      "label_counts_available": {
+        "0": 6000,
+        "1": 6000,
+        "2": 6000,
+        "3": 6000,
+        "4": 6000,
+        "5": 6000,
+        "6": 6000,
+        "7": 6000,
+        "8": 6000,
+        "9": 6000
+      },
+      "node_features": "Continuous superpixel features and positions, not node class labels.",
+      "selected_graphs": 3000,
+      "label_counts_selected": {
+        "0": 320,
+        "1": 276,
+        "2": 314,
+        "3": 287,
+        "4": 299,
+        "5": 295,
+        "6": 295,
+        "7": 313,
+        "8": 300,
+        "9": 301
+      }
+    }
+  },
+  "package_versions": {
+    "numpy": "1.23.5",
+    "pandas": "1.2.5",
+    "igraph": "0.11.8",
+    "torch": "1.8.1+cpu",
+    "torch-geometric": "1.6.3",
+    "matplotlib": "3.7.5"
+  }
+}
