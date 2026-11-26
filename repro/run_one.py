@@ -23,8 +23,9 @@ from pytorch_lightning.callbacks.model_checkpoint import ModelCheckpoint
 from pytorch_lightning.loggers import CSVLogger
 from pytorch_lightning.utilities.seed import seed_everything
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'topognn'))
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+# abspath normalises 'repro/..' lexically, so this also works when repro/ is a symlink into a TOGL checkout
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'topognn')))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')))
 import topognn.data_utils as topo_data  # noqa: E402
 from topognn.cli_utils import str2bool  # noqa: E402
 from train_model import MODEL_MAP, StopOnMinLR  # noqa: E402

@@ -82,8 +82,11 @@ Paper: Horn et al., *Topological Graph Neural Networks*, ICLR 2022 (arXiv 2102.0
 - Remote `origin` is github.com/Rikoleurt/GTML.
 - The reproduction and graph-statistics work is committed and pushed on branch **`togl-repro`** (2026-11-18).
   It is not merged into `main`.
-- The probe work (everything under `probe/`, the `probe_*` outputs and this file) is **uncommitted** on the
-  local branch `dev`.
+- The probe work (everything under `probe/`, the `probe_*` outputs and this file) is on branch **`dev`**
+  (pushed 2026-11-26). `dev` builds on `togl-repro` and also contains the raw results and logs.
+- **`togl-repro-clean`** (prepared 2026-11-26) is built from GTML `main` and adds only the `repro/` scripts,
+  docs, summary tables and figures as `togl_repro/`, without the original TOGL code or raw results. It is the
+  branch meant for merging into `main`.
 
 ---
 
