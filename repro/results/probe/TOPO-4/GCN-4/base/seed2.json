@@ -1,0 +1,52 @@
+{
+ "args": {
+  "model": "GNN",
+  "dataset": "TOPO-4",
+  "training_seed": 2,
+  "max_epochs": 300,
+  "paired": false,
+  "merged": false,
+  "results_file": "/Users/lecomteo/Projects/TOGL/repro/results/probe/TOPO-4/GCN-4/base/seed2.json",
+  "num_workers": 0,
+  "hidden_dim": 146,
+  "depth": 4,
+  "lr": 0.001,
+  "lr_patience": 10,
+  "min_lr": 1e-05,
+  "dropout_p": 0.0,
+  "GIN": false,
+  "GAT": false,
+  "GatedGCN": false,
+  "train_eps": true,
+  "batch_norm": true,
+  "residual": true,
+  "save_filtration": false,
+  "add_mlp": false,
+  "weight_decay": 0.0,
+  "dropout_input_p": 0.0,
+  "dropout_edges_p": 0.0,
+  "num_heads_gnn": 1,
+  "use_node_attributes": true,
+  "seed": 2,
+  "batch_size": 32,
+  "min_cycle": 3,
+  "k_clique": 17,
+  "p_ER_graph": 0.5
+ },
+ "n_params": 101069,
+ "epochs": 120,
+ "seconds": 57.666194915771484,
+ "val": {
+  "val_loss": 0.009111423045396805,
+  "val_acc": 1.0
+ },
+ "test": {
+  "test_loss": 0.017555294558405876,
+  "test_acc": 0.9898989796638489,
+  "test_rocauc": 1.0
+ },
+ "last_epoch_test": {
+  "test_loss": 0.031529463827610016,
+  "test_acc": 0.9898989796638489
+ }
+}

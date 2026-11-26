@@ -1,0 +1,52 @@
+{
+ "args": {
+  "model": "GNN",
+  "dataset": "CSL-SKIP",
+  "training_seed": 0,
+  "max_epochs": 300,
+  "paired": false,
+  "merged": false,
+  "results_file": "/Users/lecomteo/Projects/TOGL/repro/results/probe/CSL-SKIP/GIN-4/base/seed0.json",
+  "num_workers": 0,
+  "hidden_dim": 146,
+  "depth": 4,
+  "lr": 0.001,
+  "lr_patience": 10,
+  "min_lr": 1e-05,
+  "dropout_p": 0.0,
+  "GIN": true,
+  "GAT": false,
+  "GatedGCN": false,
+  "train_eps": true,
+  "batch_norm": true,
+  "residual": true,
+  "save_filtration": false,
+  "add_mlp": false,
+  "weight_decay": 0.0,
+  "dropout_input_p": 0.0,
+  "dropout_edges_p": 0.0,
+  "num_heads_gnn": 1,
+  "use_node_attributes": true,
+  "seed": 0,
+  "batch_size": 32,
+  "min_cycle": 3,
+  "k_clique": 17,
+  "p_ER_graph": 0.5
+ },
+ "n_params": 186921,
+ "epochs": 115,
+ "seconds": 209.12730813026428,
+ "val": {
+  "val_loss": 0.02202417142689228,
+  "val_acc": 0.9890109896659851
+ },
+ "test": {
+  "test_loss": 0.08269888162612915,
+  "test_acc": 0.9595959782600403,
+  "test_rocauc": 0.9991816693944353
+ },
+ "last_epoch_test": {
+  "test_loss": 0.08415806293487549,
+  "test_acc": 0.9696969985961914
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "args": {
+  "model": "GNN",
+  "dataset": "BOTTLENECK-32",
+  "training_seed": 0,
+  "max_epochs": 300,
+  "paired": false,
+  "merged": false,
+  "results_file": "/Users/lecomteo/Projects/TOGL/repro/results/probe/BOTTLENECK-32/GCN-4/base/seed0.json",
+  "num_workers": 0,
+  "hidden_dim": 146,
+  "depth": 4,
+  "lr": 0.001,
+  "lr_patience": 10,
+  "min_lr": 1e-05,
+  "dropout_p": 0.0,
+  "GIN": false,
+  "GAT": false,
+  "GatedGCN": false,
+  "train_eps": true,
+  "batch_norm": true,
+  "residual": true,
+  "save_filtration": false,
+  "add_mlp": false,
+  "weight_decay": 0.0,
+  "dropout_input_p": 0.0,
+  "dropout_edges_p": 0.0,
+  "num_heads_gnn": 1,
+  "use_node_attributes": true,
+  "seed": 0,
+  "batch_size": 32,
+  "min_cycle": 3,
+  "k_clique": 17,
+  "p_ER_graph": 0.5
+ },
+ "n_params": 101069,
+ "epochs": 80,
+ "seconds": 263.3216288089752,
+ "val": {
+  "val_loss": 0.6740248799324036,
+  "val_acc": 0.6153846383094788
+ },
+ "test": {
+  "test_loss": 0.7210674285888672,
+  "test_acc": 0.4343434274196625,
+  "test_rocauc": 0.44648692810457524
+ },
+ "last_epoch_test": {
+  "test_loss": 1.7859989404678345,
+  "test_acc": 0.5858585834503174
+ }
+}

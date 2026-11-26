@@ -1,0 +1,9 @@
+WARNING:root:The OGB package is out of date. Your version is 1.3.3, while the latest version is 1.3.6.
+Using backend: pytorch
+Global seed set to 0
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+lr=7.8125e-06 is lower than min_lr=1e-05. Stopping training.
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+{"results_file": "/Users/lecomteo/Projects/TOGL/repro/results/probe/BOTTLENECK-32/GIN-4/base/seed0.json", "test": {"test_loss": 0.8490583300590515, "test_acc": 0.5353535413742065, "test_rocauc": 0.4824346405228758}, "epochs": 94}

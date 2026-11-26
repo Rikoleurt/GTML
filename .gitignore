@@ -403,3 +403,11 @@ repro/cluster_jobs.txt
 
 # keep per-run training logs of the reproduction
 !repro/logs/*.log
+
+# probe data sets: regenerate with `python repro/probe/gen_data.py` (deterministic seeds)
+/data/SYNTHETIC/REG3-COMP/
+/data/SYNTHETIC/CSL-SKIP/
+/data/SYNTHETIC/TOPO-*/
+/data/SYNTHETIC/METRIC-*/
+/data/SYNTHETIC/BOTTLENECK-*/
+!repro/logs/probe/*.log

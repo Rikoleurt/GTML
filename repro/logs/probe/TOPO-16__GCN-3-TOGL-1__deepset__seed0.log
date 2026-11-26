@@ -1,0 +1,9 @@
+WARNING:root:The OGB package is out of date. Your version is 1.3.3, while the latest version is 1.3.6.
+Using backend: pytorch
+Global seed set to 0
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+lr=7.8125e-06 is lower than min_lr=1e-05. Stopping training.
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+{"results_file": "/Users/lecomteo/Projects/TOGL/repro/results/probe/TOPO-16/GCN-3-TOGL-1/deepset/seed0.json", "test": {"test_loss": 0.059796206653118134, "test_acc": 0.9595959782600403, "test_rocauc": 0.9987745098039216}, "epochs": 102}

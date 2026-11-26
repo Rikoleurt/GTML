@@ -166,3 +166,48 @@ Not part of the paper.
 | TOGL gain | TOGL − GNN-4 per backbone, **paired by fold/seed**, using the same DeepSet/coord selection as `aggregate.py` |
 | Correlations | Spearman across data sets of the gain (averaged over backbones). Only 6 (Table 1) / 8 (Table 2) data sets, so **treat every correlation as exploratory** |
 | Extra downloads | CIFAR10, PATTERN, CLUSTER downloaded locally via `prepare_data.py` (they had only been on the cluster) |
+
+### 8. Probe experiments — when does TOGL help? (`probe/`, added 2026-11-25)
+
+Not part of the paper. Controlled synthetic data sets that each isolate one property, to test *which* kinds of
+structure TOGL helps with. Results: `output/probe_results.{md,csv,png}`; example graphs: `output/probe_examples.png`.
+
+```bash
+python repro/probe/gen_data.py                 # data + PyG caches (serially; parallel jobs must not build caches)
+python repro/probe/experiments.py run --jobs 7 # 12 data sets x 5 models x 3 seeds = 180 runs, resumable
+python repro/probe/aggregate.py                # table + figure
+python repro/probe/draw_examples.py            # example graphs
+python repro/probe/draw_verdicts.py            # where it works / fails, with explanations
+python repro/probe/draw_datasets.py            # the four main families: examples, results, limitations
+python repro/probe/draw_dataset_cards.py       # one card per data set -> output/probe_datasets/
+python repro/probe/oversquash_stats.py         # spectral gap / Forman curvature vs. TOGL gain on the benchmarks
+```
+
+| Decision | Choice |
+|---|---|
+| Data format | as the paper's SYNTHETIC data: 1000 graphs, balanced, 3-d N(0,1) node features (+1 "mark" feature in METRIC), random node order, seed `zlib.crc32(name)` |
+| Data sets | REG3-COMP (3-regular, 1 vs 2 components), CSL-SKIP (C_n(1,3) vs C_n(1,4), n = 30–50), TOPO-r (2r-cycle vs two r-cycles, r = 4…32), METRIC-r (2r-cycle, marks at distance r vs r/2, r = 8…32), BOTTLENECK-c (two 3-regular clusters of c nodes, disconnected vs joined by a 2-edge cut, c = 8…32). Within a data set all nodes have the same degree |
+| Models | GCN-4, GCN-3-TOGL-1, GCN-3-TOGL-1 static (`fake=True`), GIN-4, GIN-3-TOGL-1 |
+| Settings | as Table 1 (batch 32, LR 1e-3 → 1e-5, patience 10, hidden 146, 8 filtrations, dim 0 + dim 1, TOGL at position 1) **except**: DeepSet embedding only (no coord-function variant), 3 seeds, `max_epochs` 300 |
+| Correction | CSL-SKIP was first described as differing in girth (4 vs 5). Wrong: both have girth 4. C_n(1,3) has 2n 4-cycles and no 5-cycles; C_n(1,4) has n of each |
+| Known confound | BOTTLENECK class 0 is disconnected, so β₀ differs (2 vs 1). It tests "connectivity through a bottleneck", **not** over-squashing of information inside a connected graph |
+| Rook vs Shrikhande | analytic check only (not trained): identical dim-0/1 diagrams under degree filtrations; under 2000 random filtrations KS p = 0.31 (dim 0) and 0.94 (dim 1) |
+
+Findings (test accuracy %, mean over 3 seeds, chance 50):
+
+* **TOGL helps when the label is a Betti number, and the gain does not depend on distance.** TOPO-8…32 and
+  BOTTLENECK-8…32: TOGL ≈ 97–100 for both backbones, GNNs ≈ 50–64; REG3-COMP 93–97 vs 64–68. The static ablation is
+  at chance, so the gain comes from persistent homology, not from extra parameters.
+* **When the structure is within reach of message passing, TOGL adds nothing.** TOPO-4 (r = 4 lies inside the
+  4-hop receptive field): all models ≈ 96–100.
+* **GNNs fail to count components even when each component is small.** In BOTTLENECK-8 every cluster lies within
+  3 hops (component diameter ≤ 3; 5–6 when the two are joined), yet GCN-4/GIN-4 reach only 59–64; REG3-COMP
+  (component diameter 3–8) gives 64–68. (Corrected 2026-11-25: an earlier version said these graphs fit entirely
+  inside 4 hops, which is not true for the connected class.)
+* **TOGL hurts when the label is local cycle structure or distance, because it replaces a message-passing layer.**
+  METRIC-8 (marks 4 hops apart): GCN-4 100, GCN-3-TOGL-1 47, static 52. Three message-passing layers cannot connect
+  marks 4 hops apart, and the static model fails the same way, so the cost is the lost layer, not the topology.
+  CSL-SKIP: −9 (GCN) and −4 (GIN).
+* **Neither helps with long-range metric information.** METRIC-16/32: every model is at chance.
+* **Over-squashing on the benchmarks:** spectral gap and Forman curvature do not explain the TOGL gain (ρ = −0.37 / 0.00
+  for the spectral gap; Forman |ρ| ≈ 0.6 with p = 0.11–0.21, confounded by degree). Inconclusive with 6–8 data sets.
