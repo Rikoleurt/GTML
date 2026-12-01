@@ -1,0 +1,88 @@
+\documentclass{article}
+
+% Standard Overleaf article preamble, with booktabs for the summary table.
+\usepackage[english]{babel}
+\usepackage[a4paper,top=2cm,bottom=2cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+
+\title{Graph Structure: REDDIT-BINARY and CIFAR10}
+\author{GTML Project}
+\date{}
+
+\begin{document}
+\maketitle
+
+% Source: graph_stats.csv and manifest.json in this directory.
+% Figures are rounded from per-graph statistics; no model training is involved.
+This descriptive analysis covers all 1,998 locally available cleaned
+REDDIT-BINARY graphs and a uniform sample of 3,000 CIFAR10 graphs out of
+60,000 (seed 0; training, validation, and test splits pooled).
+Graphs are treated as simple undirected graphs, with isolated nodes retained.
+Here, $\beta_0$ counts connected components and
+$\beta_1=m-n+\beta_0$ counts independent cycles, where $n$ and $m$ are the
+numbers of nodes and edges.
+
+\section{REDDIT-BINARY}
+
+REDDIT-BINARY exhibits substantial variation in graph size. Node counts range
+from 6 to 3,782, with a median of 305; the middle 50\% of graphs contain
+86--432 nodes. Edge counts range from 4 to 4,071, with a median of 379.
+Connectivity also varies: 979 graphs (49.0\%) are connected, while the others
+contain multiple components. The median $\beta_0$ is 2, with a maximum of 25.
+The median $\beta_1$ is 45, ranging from 0 to 1,052.
+These observations indicate heterogeneous sizes and component counts;
+they do not establish greater structural depth or complexity.
+
+\section{CIFAR10}
+
+CIFAR10 graphs have tightly concentrated statistics: the median node count
+is 118, the middle 50\% contain 115--120 nodes, and the full observed range
+is 93--132. Every sampled graph is connected ($\beta_0=1$).
+The median edge count is 567 and the median $\beta_1$ is 449.
+Across the ten classes, mean node counts vary only from 116.44 to 118.88,
+and mean degrees from 9.59 to 9.63. These similar aggregate statistics
+suggest shared structural constraints across classes, but neither identical
+graph structures nor particular recurring motifs can be inferred from
+these measurements alone.
+
+\section{Comparison}
+
+Table~\ref{tab:comparison} summarizes typical graph properties. REDDIT graphs
+are generally larger and much more variable in size, with more connected
+components. CIFAR10 graphs have more edges and independent cycles at the
+median despite having fewer nodes, and substantially more neighbors per node.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lrr}
+\toprule
+Property & REDDIT-BINARY & CIFAR10 \\
+\midrule
+Number of nodes & 305 & 118 \\
+Number of edges & 379 & 567 \\
+Connected components ($\beta_0$) & 2 & 1 \\
+Independent cycles ($\beta_1$) & 45 & 449 \\
+Independent cycles per node ($\beta_1/n$) & 0.155 & 3.810 \\
+Mean neighbors per node ($2m/n$) & 2.29 & 9.60 \\
+Edge density ($2m/[n(n-1)]$) & 0.82\% & 8.20\% \\
+Connected graphs & 49.0\% & 100.0\% \\
+\bottomrule
+\end{tabular}
+\caption{Medians of per-graph statistics, except the last row, which reports
+the percentage of connected graphs. Ratios are computed per graph before
+taking their median.}
+\label{tab:comparison}
+\end{table}
+
+The cycle-per-node ratio supports the contrast after normalization by size;
+this is not a comparison of graphs matched by node count. Overall, REDDIT
+shows greater variability, whereas CIFAR10 shows more uniform and densely
+interconnected graphs. These properties alone do not explain TOGL's predictive
+gains: their relevance to the target labels and to the learned persistence
+features still requires controlled experiments.
+
+\end{document}

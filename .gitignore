@@ -229,3 +229,6 @@ data
 
 # Local agent instructions
 /AGENTS.md
+
+# Generated oversquashing datasets, checkpoints, and plots
+/oversquashing/artifacts/

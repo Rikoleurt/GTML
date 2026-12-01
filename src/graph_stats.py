@@ -88,13 +88,13 @@ def simple_edges(n, edges):
 
 def graph_stats(n, edges):
     """Measure simple graphs: beta_1 counts independent cycles; beta_2 is zero."""
-    g = ig.Graph(n=n, edges=simple_edges(n, edges).tolist(), directed=False)
-    m = g.ecount()
-    deg = np.asarray(g.degree(), dtype=float)
+    g = ig.Graph(n=n, edges=simple_edges(n, edges).tolist(), directed=False) # Make the graphs
+    m = g.ecount() # Number of edges
+    deg = np.asarray(g.degree(), dtype=float) # Degree of each node
     components = g.components()
-    c = len(components)
-    beta1 = m - n + c
-    triangles = sum(1 for _ in g.cliques(min=3, max=3))
+    c = len(components) # Number of connected components
+    beta1 = m - n + c # Euler characteristic
+    triangles = sum(1 for _ in g.cliques(min=3, max=3))  # min cycle
     return {
         'nodes': n, 'edges': m, 'components': c, 'cycle_rank': beta1,
         'edges_per_node': m / n, 'cycle_rank_per_node': beta1 / n,
@@ -124,11 +124,11 @@ def source_info(path):
 
 def load_reddit(root, limit, rng):
     """Read cleaned TU text files without relying on the original TOGL loader."""
-    folder = root / 'REDDIT-BINARY/REDDIT-BINARY/raw_cleaned'
-    paths = [folder / f'REDDIT-BINARY_{s}.txt' for s in ('graph_indicator', 'graph_labels', 'A')]
-    indicator = np.loadtxt(paths[0], dtype=np.int64, ndmin=1) - 1
-    labels = np.loadtxt(paths[1], dtype=np.int64, ndmin=1)
-    edges = np.loadtxt(paths[2], dtype=np.int64, delimiter=',', ndmin=2) - 1
+    folder = root / 'REDDIT-BINARY/REDDIT-BINARY/raw_cleaned' # Our folder
+    paths = [folder / f'REDDIT-BINARY_{s}.txt' for s in ('graph_indicator', 'graph_labels', 'A')] # The paths for the data
+    indicator = np.loadtxt(paths[0], dtype=np.int64, ndmin=1) - 1 # The graph indicator
+    labels = np.loadtxt(paths[1], dtype=np.int64, ndmin=1) # The labels
+    edges = np.loadtxt(paths[2], dtype=np.int64, delimiter=',', ndmin=2) - 1 # Adjacency
     if (np.any(np.diff(indicator) < 0) or indicator.min() != 0
             or indicator.max() != len(labels) - 1):
         raise ValueError('Expected ordered TU graph indicators.')
@@ -171,6 +171,7 @@ def load_cifar(root, limit, rng, split):
         if not np.all(np.diff(np.asarray(slices['y'])) == 1):
             raise ValueError('Expected one graph label per CIFAR10 graph.')
         labels = tensors['y'].numpy().reshape(-1)
+        print(labels)
         n_graphs = len(labels)
         total += n_graphs
         sources.append(dict(source_info(path), split=current, graphs=n_graphs))
@@ -439,6 +440,7 @@ def main():
     for name in DATASETS:
         print(f'Loading {name}…', flush=True)
         rng = np.random.default_rng(args.seed)
+        # Load the datasets here
         if name == 'REDDIT-BINARY':
             graphs, info = load_reddit(args.data_root, args.max_graphs, rng)
         else:
@@ -454,6 +456,7 @@ def main():
         del graphs
     frame = pd.DataFrame(rows)
     frame.to_csv(args.output / 'graph_stats.csv', index=False)
+    # Creates a csv with the data for boxplots
     summarize(frame, ['dataset']).to_csv(args.output / 'summary.csv', index=False)
     summarize(frame, ['dataset', 'label']).to_csv(args.output / 'summary_by_class.csv', index=False)
     metadata['package_versions'] = {name: importlib.metadata.version(name) for name in
