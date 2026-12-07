@@ -99,42 +99,28 @@ class TOGLH0(nn.Module):
         return h + self.vectorize(self.persistence(h, edges))
 
 
-class TargetGCN(nn.Module):
-    """Dense batched GCNs for small graphs, with a target-only output head."""
+class NodeGCN(nn.Module):
+    """Shared dense GCN backbone with a prediction head applied to each node."""
 
-    def __init__(self, name, features, width=32, filtrations=2, task_interface='raw',
-                 head_activation='relu'):
+    def __init__(self, name, features, outputs, width=32, filtrations=2, head_activation='relu'):
         super().__init__()
         if name not in MODEL_NAMES:
             raise ValueError(f'Unknown model: {name}')
-        if task_interface not in ('raw', 'keyed'):
-            raise ValueError(f'Unknown interface: {task_interface}')
         if head_activation not in ('relu', 'leaky_relu'):
             raise ValueError(f'Unknown head activation: {head_activation}')
-        self.task_interface = task_interface
         self.head_activation = head_activation
-        self.query_keys = features - 7 if task_interface == 'keyed' else 0
-        if task_interface == 'keyed' and self.query_keys < 1:
-            raise ValueError('Features are incompatible with the generator key/value schema.')
         # Initialize shared modules before TOGL so paired seeds share weights.
-        self.encoder = nn.Sequential(nn.Linear(features + self.query_keys, width), nn.ReLU(),
+        self.encoder = nn.Sequential(nn.Linear(features, width), nn.ReLU(),
                                      nn.Linear(width, width), nn.ReLU())
         self.convs = nn.ModuleList([nn.Linear(width, width) for _ in range(3)])
         activation = nn.ReLU() if head_activation == 'relu' else nn.LeakyReLU(negative_slope=.1)
         self.head = nn.Sequential(nn.Linear(width, width), activation,
-                                  nn.Linear(width, self.query_keys or 1))
+                                  nn.Linear(width, outputs))
         self.extra = nn.Linear(width, width) if name == 'GCN-4' else None
         self.topo = TOGLH0(width, filtrations) if name == 'GCN-3-TOGL-1' else None
 
-    def forward(self, x, operator, target, edges, return_hidden=False):
-        # Bind only each node's own key and value; no label or source index is
-        # consulted. Autograd and finite perturbations include this transform.
-        if self.query_keys:
-            bound = x[:, :, :1] * x[:, :, 1:1 + self.query_keys]
-            encoded_input = torch.cat((x, bound), dim=-1)
-        else:
-            encoded_input = x
-        h = self.encoder(encoded_input)
+    def node_embeddings(self, x, operator, edges):
+        h = self.encoder(x)
         for i, conv in enumerate(self.convs):
             h = h + F.relu(conv(torch.bmm(operator, h)))
             if i == 0:
@@ -142,6 +128,32 @@ class TargetGCN(nn.Module):
                     h = self.topo(h, edges)
                 elif self.extra is not None:
                     h = h + F.relu(self.extra(torch.bmm(operator, h)))
+        return h
+
+    def forward(self, x, operator, edges):
+        return self.head(self.node_embeddings(x, operator, edges))
+
+
+class TargetGCN(NodeGCN):
+    """Dense batched GCNs for small graphs, with a target-only output head."""
+
+    def __init__(self, name, features, width=32, filtrations=2, task_interface='raw',
+                 head_activation='relu'):
+        if task_interface not in ('raw', 'keyed'):
+            raise ValueError(f'Unknown interface: {task_interface}')
+        query_keys = features - 7 if task_interface == 'keyed' else 0
+        if task_interface == 'keyed' and query_keys < 1:
+            raise ValueError('Features are incompatible with the generator key/value schema.')
+        super().__init__(name, features + query_keys, query_keys or 1, width, filtrations, head_activation)
+        self.query_keys = query_keys
+        self.task_interface = task_interface
+
+    def forward(self, x, operator, target, edges, return_hidden=False):
+        # Bind only each node's own key and value before message passing.
+        if self.query_keys:
+            bound = x[:, :, :1] * x[:, :, 1:1 + self.query_keys]
+            x = torch.cat((x, bound), dim=-1)
+        h = self.node_embeddings(x, operator, edges)
         selected = h[torch.arange(len(h), device=h.device), target]
         scores = self.head(selected)
         if self.query_keys:

@@ -232,3 +232,4 @@ data
 
 # Generated oversquashing datasets, checkpoints, and plots
 /oversquashing/artifacts/
+/node_classification/artifacts/
