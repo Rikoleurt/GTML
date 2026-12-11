@@ -1,6 +1,6 @@
 # Oversquashing pilot
 
-From the repository root, `make oversquashing` reproduces the [reference protocol](results/reference/config.json) in a fresh directory under `results/runs/`. The archived measurements come from run `20261130T220352519418Z`. The commands below expose individual steps and optional settings.
+From the repository root, `make oversquashing` reproduces the [reference protocol](results/reference/config.json) in a fresh directory under `results/oversquashing/` at the repository root. The archived measurements come from run `20261130T220352519418Z`. The commands below expose individual steps and optional settings.
 
 
 The aim is to observe whether difficulty transmitting information to a target

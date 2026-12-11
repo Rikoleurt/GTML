@@ -132,9 +132,10 @@ def main():
         'benchmark-summary': 'benchmark_structure',
         'probe-figures': 'topology_probes',
     }
-    folder = EXPERIMENTS / folder_name.get(target, target.replace('-', '_'))
+    experiment_name = folder_name.get(target, target.replace('-', '_'))
+    folder = EXPERIMENTS / experiment_name
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
-    output = folder / 'results' / 'runs' / stamp
+    output = ROOT / 'results' / experiment_name / stamp
     output.mkdir(parents=True)
     print(f'Results: {output}', flush=True)
     data = Path(os.environ.get('GTML_DATA', ROOT / 'src/data')).resolve()

@@ -1,6 +1,6 @@
 # Node classification on PATTERN and CLUSTER
 
-From the repository root, `make node-classification` reproduces the [reference protocol](results/reference/config.json) in a fresh directory under `results/runs/`. The archived measurements come from run `20261207T161450740666Z`. The commands below expose individual steps and optional settings.
+From the repository root, `make node-classification` reproduces the [reference protocol](results/reference/config.json) in a fresh directory under `results/node_classification/` at the repository root. The archived measurements come from run `20261207T161450740666Z`. The commands below expose individual steps and optional settings.
 
 
 Does adding the local H₀ TOGL layer improve a GCN’s ability to recognize a planted motif or recover community assignments? Both tasks predict labels for individual nodes in previously unseen graphs.

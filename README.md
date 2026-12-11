@@ -57,20 +57,20 @@ The synthetic **graph classification** probes (`topology-probes`) use the origin
 
 ## 2. Run the experiments (single command from the repository root)
 
-Every experiment is launched from the **repository root** in one command and writes its outputs to a fresh timestamped folder under `src/experiments/<experiment>/results/runs/<timestamp>/` (printed at startup). Archived reference outputs live alongside in `src/experiments/<experiment>/results/reference/`.
+Every experiment is launched from the **repository root** in one command and writes its outputs to a fresh timestamped folder under `results/<experiment>/<timestamp>/` at the repository root (e.g. `results/oversquashing/`, `results/node_classification/`, `results/topology_probes/`, printed at startup). Archived reference outputs remain in `src/experiments/<experiment>/results/reference/`.
 
 > **Without `make`:** replace `make <target>` with `uv run python scripts/run_experiment.py <target>` (after running `uv sync --locked --python 3.9`).
 
 ### Quick overview
 
-| Command (from root) | Task type | TOGL variant | Env | Approx. CPU time | Key outputs |
+| Command (from root) | Task type | TOGL variant | Env | Approx. CPU time | Output folder & key files |
 |---|---|---|---|---|---|
-| `make oversquashing` | Target-node retrieval (oversquashing) | Local H₀ (residual) | Python 3.9 (`.venv`) | ~3 min training (+ gen/stats/plots) | `training/summary.csv`, `training/accuracy.png`, `stats/audit.json` |
-| `make node-classification` | Node classification (`PATTERN`, `CLUSTER`) | Local H₀ (residual) | Python 3.9 (`.venv`) | ~4.5 min training | `training/summary.csv`, `training/metrics.csv` |
-| `make probe-figures` | Graph classification (12 synthetic probes, archived runs) | Full H₀ + H₁ (DeepSet) | Python 3.9 (`.venv`) | <5 s | `probe_results.md`, `probe_results.csv`, `probe_results.png` |
-| `make topology-probes` *(optional)* | Graph classification (full retraining, 180 runs) | Full H₀ + H₁ (DeepSet) | Python 3.8 (`.venv-togl`) | ~13.4 CPU-h (~2 h with `JOBS=7`) | `summary/probe_results.md`, `summary/probe_results.png`, dataset cards |
-| `make paper-figures` | Paper reproduction tables & plots (1,086 archived runs) | Full H₀ + H₁ | Python 3.9 (`.venv`) | ~15 s | `tables.md`, `figure1.png`, `plots/index.html` |
-| `make benchmark-summary` | Paired TOGL gains vs. structural stats (archived) | Full H₀ + H₁ | Python 3.9 (`.venv`) | <5 s | `graph_stats.md`, `togl_gain.csv`, `graph_stats.png` |
+| `make oversquashing` | Target-node retrieval (oversquashing) | Local H₀ (residual) | Python 3.9 (`.venv`) | ~3 min training (+ gen/stats/plots) | `results/oversquashing/<ts>/` (`training/summary.csv`, `training/accuracy.png`, `stats/audit.json`) |
+| `make node-classification` | Node classification (`PATTERN`, `CLUSTER`) | Local H₀ (residual) | Python 3.9 (`.venv`) | ~4.5 min training | `results/node_classification/<ts>/` (`training/summary.csv`, `training/metrics.csv`) |
+| `make probe-figures` | Graph classification (12 synthetic probes, archived runs) | Full H₀ + H₁ (DeepSet) | Python 3.9 (`.venv`) | <5 s | `results/topology_probes/<ts>/` (`probe_results.md`, `probe_results.csv`, `probe_results.png`) |
+| `make topology-probes` *(optional)* | Graph classification (full retraining, 180 runs) | Full H₀ + H₁ (DeepSet) | Python 3.8 (`.venv-togl`) | ~13.4 CPU-h (~2 h with `JOBS=7`) | `results/topology_probes/<ts>/` (`summary/probe_results.md`, `summary/probe_results.png`, dataset cards) |
+| `make paper-figures` | Paper reproduction tables & plots (1,086 archived runs) | Full H₀ + H₁ | Python 3.9 (`.venv`) | ~15 s | `results/paper_reproduction/<ts>/` (`tables.md`, `figure1.png`, `plots/index.html`) |
+| `make benchmark-summary` | Paired TOGL gains vs. structural stats (archived) | Full H₀ + H₁ | Python 3.9 (`.venv`) | <5 s | `results/benchmark_structure/<ts>/` (`graph_stats.md`, `togl_gain.csv`, `graph_stats.png`) |
 
 ---
 
@@ -317,6 +317,7 @@ Implemented in the original TOGL codebase (`topognn/models.py` and `topognn/laye
 .
 ├── Makefile                          # Single-command entry points from the root
 ├── pyproject.toml / uv.lock          # Locked Python 3.9 CPU environment
+├── results/                          # Fresh run outputs, grouped by experiment (gitignored)
 ├── scripts/
 │   ├── run_experiment.py             # Dispatcher invoked by make targets
 │   └── setup_togl_macos.sh           # Optional macOS installer for Python 3.8 TOGL env

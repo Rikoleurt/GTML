@@ -235,6 +235,7 @@ src/data
 /src/experiments/node_classification/artifacts/
 
 # Fresh executions and machine-local files
+/results/
 /src/experiments/*/results/runs/
 .DS_Store
 
