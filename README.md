@@ -27,14 +27,14 @@ This repository contains the code, archived reference results, and single-comman
 Clone the repository and run a single setup command from the repository root:
 
 ```sh
-git clone <repository-url>
+git clone https://github.com/Rikoleurt/GTML
 cd GTML
 make setup
 ```
 
 `make setup` executes `uv sync --locked --python 3.9`. `uv` automatically fetches Python 3.9 if needed, creates `.venv/`, and installs the exact locked dependencies from `pyproject.toml` and `uv.lock` (`torch`, `torch-geometric`, `numpy`, `pandas`, `scipy`/`scikit-learn`, `igraph`, `matplotlib`).
 
-Verify the installation with the unit test suite (~1 second):
+(Optional) Verify the installation with the unit test suite (~1 second):
 
 ```sh
 make test
