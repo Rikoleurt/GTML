@@ -1,0 +1,94 @@
+{
+  "passed": true,
+  "splits": {
+    "train": {
+      "families": 128,
+      "graphs": 1536,
+      "positive_fraction": 0.5,
+      "query_only_optimal_accuracy": 0.5,
+      "graphs_per_category": {
+        "low": 512,
+        "medium": 512,
+        "high": 512
+      }
+    },
+    "val": {
+      "families": 32,
+      "graphs": 384,
+      "positive_fraction": 0.5,
+      "query_only_optimal_accuracy": 0.5,
+      "graphs_per_category": {
+        "low": 128,
+        "medium": 128,
+        "high": 128
+      }
+    },
+    "test": {
+      "families": 32,
+      "graphs": 384,
+      "positive_fraction": 0.5,
+      "query_only_optimal_accuracy": 0.5,
+      "graphs_per_category": {
+        "low": 128,
+        "medium": 128,
+        "high": 128
+      }
+    }
+  },
+  "interpretation": "Structural conditions verified; oversquashing in trained models is not guaranteed.",
+  "all_source_target_distances_equal_3": true,
+  "dataset_manifest": {
+    "schema_version": 2,
+    "seed": 0,
+    "sources": 16,
+    "gateways": 4,
+    "nodes": 40,
+    "categories": [
+      "faible",
+      "moyen",
+      "eleve"
+    ],
+    "cut_edges": {
+      "faible": 16,
+      "moyen": 4,
+      "eleve": 1
+    },
+    "task": "binary_key_value_retrieval_at_target",
+    "chance_accuracy": 0.5,
+    "source_target_distance": 3,
+    "directed": false,
+    "features": [
+      "source_value",
+      "16 key/query channels",
+      "source, left_gateway, right_gateway, target, receiver",
+      "independent_tag"
+    ],
+    "split_unit": "family (bit vector and complement, both queries, all three cuts)",
+    "counterfactual_control": "For each fixed query and topology, both complementary bit vectors occur.",
+    "dataset_origin": "Fully synthetic; hub/cut motifs, not extracted REDDIT or IMDB graphs.",
+    "limitations": [
+      "Structural bottlenecks do not establish learned oversquashing.",
+      "Adding cut edges also changes degrees, cycles and GCN normalization.",
+      "Balanced bits prevent a source-majority shortcut; this is not NeighborsMatch."
+    ],
+    "files": {
+      "train": {
+        "families": 128,
+        "graphs": 1536,
+        "sha256": "cb9eb6892d244cdbf65d27ba8ebe694df9faea5a49fa74e32c60b29d6af9bf2a"
+      },
+      "val": {
+        "families": 32,
+        "graphs": 384,
+        "sha256": "4e26ec85066c201ae1b036043598f2629fed403e5e4efa9ba684895d3ffc12bf"
+      },
+      "test": {
+        "families": 32,
+        "graphs": 384,
+        "sha256": "5d7a42c04990bef75f4b510db2a755dffab4b6234ad2942a890af687ffb6982a"
+      }
+    },
+    "numpy_version": "2.0.2",
+    "generator_sha256": "ae474c97a2f5db0a645403693483cfda18d9c90a48b3811e23fd1de83c7f832d"
+  }
+}

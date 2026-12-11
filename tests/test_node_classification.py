@@ -3,9 +3,9 @@ import unittest
 
 import torch
 
-from node_classification.datasets import batch_graphs
-from node_classification.train import epoch_metrics
-from oversquashing.train import MODEL_NAMES, NodeGCN
+from experiments.node_classification.datasets import batch_graphs
+from experiments.node_classification.train import epoch_metrics
+from experiments.oversquashing.train import MODEL_NAMES, NodeGCN
 
 
 def path_graph(size):

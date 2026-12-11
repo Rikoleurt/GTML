@@ -220,16 +220,20 @@ __marimo__/
 .streamlit/secrets.toml
 
 # exclude data
-reproduction/results/table1
-reproduction/results/table2
-reproduction/results/fig1
+src/experiments/reproduction/results/table1
+src/experiments/reproduction/results/table2
+src/experiments/reproduction/results/fig1
 *.xml
 *.iml
-data
+src/data
 
 # Local agent instructions
 /AGENTS.md
 
 # Generated oversquashing datasets, checkpoints, and plots
-/oversquashing/artifacts/
-/node_classification/artifacts/
+/src/experiments/oversquashing/artifacts/
+/src/experiments/node_classification/artifacts/
+
+# Fresh executions and machine-local files
+/src/experiments/*/results/runs/
+.DS_Store

@@ -1,0 +1,98 @@
+{
+  "datasets": [
+    "PATTERN",
+    "CLUSTER"
+  ],
+  "data": "/Users/condreajason/Repositories/GTML/data",
+  "output": "/Users/condreajason/Repositories/GTML/node_classification/artifacts/20261207T161450740666Z",
+  "limit_graphs": 128,
+  "warmup_epochs": 10,
+  "epochs": 30,
+  "patience": 30,
+  "width": 32,
+  "filtrations": 2,
+  "batch_size": 16,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "threads": 1,
+  "lr": 0.003,
+  "weight_decay": 1e-05,
+  "torch_version": "2.8.0",
+  "numpy_version": "2.0.2",
+  "device": "cpu",
+  "models": [
+    "GCN-4",
+    "GCN-3",
+    "GCN-3-TOGL-1"
+  ],
+  "optimizer": "Adam",
+  "gradient_clip": 5.0,
+  "head_activation": "relu",
+  "variant": "learned local residual H0",
+  "warmup": "original training graphs, optimizer reset before main phase",
+  "selection": "minimum weighted validation cross-entropy, tolerance 1e-5",
+  "source_sha256": {
+    "node_classification/train.py": "bb9ffeb790fd0e2d9f731d19dca96b84d7c1b9c7799c16182823139c5bb80bc6",
+    "node_classification/datasets.py": "cb37cd563251120b07d3af54d9d76f86c337aaf6861d2ae994ce44649eeb2446",
+    "oversquashing/train.py": "9741f900fd534894adb9b393217bfd89a9384623f9b4b6519f5b93d55be81975"
+  },
+  "data_manifest": {
+    "PATTERN": {
+      "train": {
+        "path": "/Users/condreajason/Repositories/GTML/data/PATTERN/PATTERN/processed/train_data.pt",
+        "sha256": "31ba32f943acee71778010090db37195db6414b690fe0625bba4f4ed417008eb",
+        "graphs_used": 128,
+        "graphs_available": 10000
+      },
+      "val": {
+        "path": "/Users/condreajason/Repositories/GTML/data/PATTERN/PATTERN/processed/val_data.pt",
+        "sha256": "6e0cded3f160c47454218fdaf9621c50abd18036f8a764f1f0a0442ecc7c973e",
+        "graphs_used": 128,
+        "graphs_available": 2000
+      },
+      "test": {
+        "path": "/Users/condreajason/Repositories/GTML/data/PATTERN/PATTERN/processed/test_data.pt",
+        "sha256": "183d0063841ba70878b8c2552e411e983135829ae1357a0563ef69451758f4bd",
+        "graphs_used": 128,
+        "graphs_available": 2000
+      },
+      "training_class_weights": [
+        0.145186185836792,
+        0.854813814163208
+      ],
+      "scored_nodes": "all"
+    },
+    "CLUSTER": {
+      "train": {
+        "path": "/Users/condreajason/Repositories/GTML/data/CLUSTER/CLUSTER/processed/train_data.pt",
+        "sha256": "e5b8b177a4c7e63b7fa469b8d2ed85fe46dc10586e044b80a0f9111944867795",
+        "graphs_used": 128,
+        "graphs_available": 10000
+      },
+      "val": {
+        "path": "/Users/condreajason/Repositories/GTML/data/CLUSTER/CLUSTER/processed/val_data.pt",
+        "sha256": "aeed714c12200b634e2479e6cb98d201b11c2a793b5b1682b8fa03b1a8afa5f1",
+        "graphs_used": 128,
+        "graphs_available": 1000
+      },
+      "test": {
+        "path": "/Users/condreajason/Repositories/GTML/data/CLUSTER/CLUSTER/processed/test_data.pt",
+        "sha256": "f488eef955e8e08c440743a7a36479c24c8f53a02edc5e857e48f17543e5c5db",
+        "graphs_used": 128,
+        "graphs_available": 1000
+      },
+      "training_class_weights": [
+        0.8384163975715637,
+        0.8383448123931885,
+        0.8208763003349304,
+        0.8298969268798828,
+        0.8380584120750427,
+        0.8344072103500366
+      ],
+      "scored_nodes": "unrevealed"
+    }
+  }
+}

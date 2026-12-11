@@ -1,0 +1,62 @@
+[
+  {
+    "split": "train",
+    "index": 1035,
+    "family": 0,
+    "category": "low"
+  },
+  {
+    "split": "train",
+    "index": 601,
+    "family": 0,
+    "category": "medium"
+  },
+  {
+    "split": "train",
+    "index": 324,
+    "family": 0,
+    "category": "high"
+  },
+  {
+    "split": "train",
+    "index": 896,
+    "family": 0,
+    "category": "low"
+  },
+  {
+    "split": "train",
+    "index": 375,
+    "family": 0,
+    "category": "medium"
+  },
+  {
+    "split": "train",
+    "index": 682,
+    "family": 0,
+    "category": "high"
+  },
+  {
+    "split": "train",
+    "index": 1098,
+    "family": 1,
+    "category": "low"
+  },
+  {
+    "split": "train",
+    "index": 1011,
+    "family": 1,
+    "category": "medium"
+  },
+  {
+    "split": "train",
+    "index": 1407,
+    "family": 1,
+    "category": "high"
+  },
+  {
+    "split": "train",
+    "index": 1254,
+    "family": 1,
+    "category": "low"
+  }
+]

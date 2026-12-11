@@ -11,9 +11,9 @@ from unittest.mock import patch
 import numpy as np
 import torch
 
-from oversquashing.generate_dataset import CATEGORIES, LEGACY_CATEGORIES, generate, load_dataset
-from oversquashing.graph_stats import audit, graph_statistics
-from oversquashing.train import TargetGCN, TOGLH0, batch, h0_pair_indices, prepare, run
+from experiments.oversquashing.generate_dataset import CATEGORIES, LEGACY_CATEGORIES, generate, load_dataset
+from experiments.oversquashing.graph_stats import audit, graph_statistics
+from experiments.oversquashing.train import TargetGCN, TOGLH0, batch, h0_pair_indices, prepare, run
 
 
 class DatasetTests(unittest.TestCase):
@@ -251,9 +251,9 @@ class WarmupProtocolTests(unittest.TestCase):
                 size = len(data['y'])
                 return np.full(size, .5), np.full(size, .69), data['arrays']['y'] == 1
 
-            with patch('oversquashing.train.train_epoch', side_effect=fake_epoch), \
-                    patch('oversquashing.train.evaluate', side_effect=fake_evaluate), \
-                    patch('oversquashing.graph_stats.plot_training'):
+            with patch('experiments.oversquashing.train.train_epoch', side_effect=fake_epoch), \
+                    patch('experiments.oversquashing.train.evaluate', side_effect=fake_evaluate), \
+                    patch('experiments.oversquashing.graph_stats.plot_training'):
                 output = run(args)
             self.assertEqual(calls, [0, 1, 2] * 3)
             for name in ('GCN-4', 'GCN-3', 'GCN-3-TOGL-1'):
