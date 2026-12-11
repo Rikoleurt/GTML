@@ -12,7 +12,9 @@ Does adding the local H₀ TOGL layer improve a GCN’s ability to recognize a p
 
 ## Run from the repository root
 
-The runner reads the local PyG splits prepared by the reproduction pipeline under `src/data`. Each split is memory-mapped. Batches preserve graph boundaries and native features.
+The Make target extracts [the six pilot splits](inputs/pilot-splits.zip) into the new run directory. They contain graphs 0–127 from each official training, validation and test split of PATTERN and CLUSTER. The archive preserves the features, graph-local edges, node labels and graph order used by the training code. The source split hashes are recorded in the [reference configuration](results/reference/config.json). A new run records the hashes of its extracted inputs.
+
+For custom budgets or full splits, set `GTML_DATA` to the full prepared PyG data directory when using Make, or pass `--data` directly to the module. The module commands below assume the full splits are already available under `src/data/`.
 
 ```bash
 PYTHONPATH=src:. .venv/bin/python -m experiments.node_classification.train

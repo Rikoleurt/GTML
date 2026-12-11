@@ -3,6 +3,7 @@
 
     python repro/probe/aggregate.py
 """
+import argparse
 import glob
 import json
 import os
@@ -119,6 +120,12 @@ def plot(res, path):
 
 
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description='Aggregate topology probe results.')
+    parser.add_argument('--results', default=RES, help='Directory containing per-run probe JSON files.')
+    parser.add_argument('--output', default=OUT, help='Directory for aggregated CSV, Markdown and plot.')
+    args = parser.parse_args()
+    RES, OUT = args.results, args.output
+    os.makedirs(OUT, exist_ok=True)
     res = load()
     df = summary(res)
     df.to_csv(os.path.join(OUT, 'probe_results.csv'), index=False)

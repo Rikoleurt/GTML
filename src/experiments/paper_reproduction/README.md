@@ -4,6 +4,8 @@
 
 From the GTML root, run `uv sync --locked --python 3.9` to install the environment for the figures, descriptive comparisons and two node classification pilots. The oversquashing pilot generates its own data.
 
+The [local reproduction guide](../../../README.md) covers all short runs. The historical environment below is only needed for the original training campaigns and full benchmark structure analysis.
+
 ### Historical TOGL environment
 
 For the paper training runs, synthetic probes and benchmark statistics, prepare the following historical GTML checkout once from the repository root. It includes the TOGL code from Horn et al. at commit `d0c986c` and the copy of NECKLACES used in our experiments.
@@ -19,7 +21,7 @@ In a separate environment, install Python 3.8, PyTorch 1.8.1, PyG 1.6.3 and the 
 
 ### Pilot datasets
 
-`make paper-figures` reads the [archived metrics](results/reference/metrics.zip). For `make node-classification`, supply the PyG splits for PATTERN and CLUSTER. For `make dataset-comparisons`, supply CIFAR10, cleaned REDDIT-BINARY and full IMDB-BINARY. Both commands look in `src/data/` by default. To prepare the data using the historical checkout, run the following from the GTML root.
+`make paper-figures` reads the [archived metrics](results/reference/metrics.zip). The default `make node-classification` pilot includes its PATTERN and CLUSTER inputs. Set `GTML_DATA` to use full local splits instead. For `make dataset-comparisons`, supply CIFAR10, cleaned REDDIT-BINARY and full IMDB-BINARY. Both commands look in `src/data/` by default. To prepare the data using the historical checkout, run the following from the GTML root.
 
 ```bash
 export GTML_DATA="$TOGL_ROOT/data"
@@ -29,28 +31,11 @@ export GTML_DATA="$TOGL_ROOT/data"
 
 If the three TU files for full IMDB-BINARY are already stored elsewhere, set `IMDB_ROOT` to the directory containing `IMDB-BINARY_A.txt`. The archived JSON configurations and reference manifests record the paths used in the original runs.
 
-## Local environment (Apple Silicon)
+## Local CPU environment on macOS
 
-The code pins Python 3.8 / torch 1.8.1 / PyG 1.6.3 / DGL 0.6, which have no arm64
-builds, so the env is x86_64 under Rosetta:
+From the GTML root, run `uv sync --locked --python 3.9` and then `make setup-togl`. The second command uses Conda and the Xcode command line tools to build a separate Intel Python 3.8 environment at `.venv-togl/`. On Apple Silicon, install Rosetta 2 first with `/usr/sbin/softwareupdate --install-rosetta` and review Apple's license prompt. The installer reuses the pinned checkout or creates it at `../TOGL`.
 
-```bash
-export MAMBA_ROOT_PREFIX=~/mamba
-micromamba create -n togl --platform osx-64 -c conda-forge python=3.8 pip
-PY=~/mamba/envs/togl/bin/python
-$PY -m pip install torch==1.8.1 numpy==1.21.6 scipy==1.7.3
-$PY -m pip install torch-scatter torch-sparse torch-cluster torch-spline-conv \
-    -f https://data.pyg.org/whl/torch-1.8.0+cpu.html --only-binary=:all:
-$PY -m pip install torch-geometric==1.6.3 pytorch-lightning==1.2.10 torchmetrics==0.2.0 \
-    wandb==0.10.33 giotto-tda==0.4.0 python-igraph==0.8.3 networkx==2.6.3 scikit-learn==0.24.2 \
-    pandas==1.3.5 dgl==0.6.1 ogb==1.3.3 tadasets==0.0.4 protobuf==3.20.3 tensorboard==2.9.0 \
-    numba==0.55.2 llvmlite==0.38.1 googledrivedownloader==0.4 rdflib==6.1.1 h5py==3.7.0 \
-    ase==3.22.1 "setuptools<60" matplotlib
-# C++ persistent-homology extension (built in place) + repo on sys.path
-(cd repos/torch_persistent_homology && $PY -c "import build,setuptools,sys; kw=dict(name='torch_persistent_homology',version='0.1.0',packages=['torch_persistent_homology']); build.build(kw); sys.argv=['setup.py','develop','--no-deps']; setuptools.setup(**kw)")
-echo "$PWD" > ~/mamba/envs/togl/lib/python3.8/site-packages/togl.pth
-export TOGL_PYTHON="$PY"
-```
+With the default paths, no environment variables or shell activation are required. `make check-togl` checks the Python and PyTorch versions and imports the original model and persistent homology extension. Then run `make topology-probes` to generate the synthetic graphs and launch the 180 training runs. To use the data preparation commands above after automatic setup, set `TOGL_PYTHON="$PWD/.venv-togl/bin/python"` and `TOGL_ROOT="$(cd ../TOGL && pwd)"` from the GTML root.
 
 ## Cluster setup (Linux + CUDA) for MNIST, CIFAR10, PATTERN, CLUSTER, MOLHIV
 

@@ -237,3 +237,6 @@ src/data
 # Fresh executions and machine-local files
 /src/experiments/*/results/runs/
 .DS_Store
+
+# Historical macOS TOGL environment
+/.venv-togl/

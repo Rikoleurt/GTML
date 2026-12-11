@@ -285,7 +285,10 @@ if __name__ == '__main__':
     ap.add_argument('--max-graphs', type=int, default=3000)
     ap.add_argument('--datasets', nargs='*', default=GRAPH_TASKS + NODE_TASKS)
     ap.add_argument('--reuse', action='store_true', help='reuse output/graph_stats.csv rows that exist')
+    ap.add_argument('--results', default=RES, help='Root directory of per-run JSON scores')
+    ap.add_argument('--output', default=OUT, help='Directory for the structural analysis report')
     args = ap.parse_args()
+    RES, OUT = args.results, args.output
     os.makedirs(OUT, exist_ok=True)
     stats_path = os.path.join(OUT, 'graph_stats.csv')
     prev = pd.read_csv(stats_path).set_index('dataset') if args.reuse and os.path.exists(stats_path) else None

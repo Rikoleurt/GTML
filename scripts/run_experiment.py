@@ -14,15 +14,45 @@ PAPER = EXPERIMENTS / 'paper_reproduction'
 REFERENCE = PAPER / 'results' / 'reference' / 'metrics.zip'
 PROJECT_ENV = dict(os.environ, PYTHONPATH=os.pathsep.join(
     [str(ROOT / 'src'), str(ROOT), os.environ.get('PYTHONPATH', '')]))
-TARGETS = ('paper-figures', 'paper-reproduction', 'benchmark-structure',
-           'dataset-comparisons', 'topology-probes', 'oversquashing', 'node-classification')
+TARGETS = ('paper-figures', 'benchmark-summary', 'probe-figures', 'paper-reproduction',
+           'benchmark-structure', 'dataset-comparisons', 'topology-probes',
+           'oversquashing', 'node-classification')
 
 
 def run(*args, python=sys.executable, cwd=ROOT):
     subprocess.run([python, *args], check=True, cwd=cwd, env=PROJECT_ENV)
 
 
-def legacy_layout(output, target):
+def check_togl():
+    """Check the interpreter and native imports before creating run outputs."""
+    checkout = Path(os.environ.get('TOGL_ROOT', ROOT.parent / 'TOGL')).resolve()
+    local_python = ROOT / '.venv-togl/bin/python'
+    python = os.environ.get('TOGL_PYTHON') or (str(local_python) if local_python.exists() else 'python3.8')
+    hint = ('On macOS, run make setup-togl. For an existing installation, set '
+            'TOGL_ROOT and TOGL_PYTHON as described in the setup guide.')
+    if not (checkout / 'topognn/train_model.py').is_file():
+        raise SystemExit(f'Missing historical TOGL code in {checkout}. {hint}')
+    executable = shutil.which(python)
+    if executable is None:
+        raise SystemExit(f'The historical Python interpreter {python} is unavailable. {hint}')
+    executable = os.path.abspath(executable)
+    check = (
+        "import sys, torch, torch_geometric; "
+        "assert sys.version_info[:2] == (3, 8), sys.version; "
+        "assert torch.__version__.split('+')[0] == '1.8.1', torch.__version__; "
+        "assert torch_geometric.__version__ == '1.6.3', torch_geometric.__version__; "
+        "import topognn.train_model, dgl, ogb, igraph; "
+        "from torch_persistent_homology.persistent_homology_cpu "
+        "import compute_persistence_homology_batched_mt"
+    )
+    try:
+        run('-c', check, python=executable, cwd=checkout)
+    except (OSError, subprocess.CalledProcessError) as exc:
+        raise SystemExit(f'Historical TOGL environment check failed for {executable}. {hint}') from exc
+    return checkout, executable
+
+
+def legacy_layout(output, target, checkout):
     """Expose the original TOGL checkout layout to the historical scripts."""
     work = output / 'workspace'
     repro = work / 'repro'
@@ -39,9 +69,6 @@ def legacy_layout(output, target):
     summary = output / 'summary'
     summary.mkdir()
     (repro / 'output').symlink_to(summary)
-    checkout = Path(os.environ.get('TOGL_ROOT', ROOT.parent / 'TOGL')).resolve()
-    if not (checkout / 'topognn').is_dir():
-        raise SystemExit('Prepare the historical checkout and set TOGL_ROOT as described in the README.')
     # A real package directory keeps topognn.DATA_DIR relative to this workspace.
     shutil.copytree(checkout / 'topognn', work / 'topognn')
     if target == 'topology-probes':
@@ -52,22 +79,22 @@ def legacy_layout(output, target):
     return work
 
 
-def historical(target, output):
+def extract_scores(raw, include_histories=False):
+    with ZipFile(REFERENCE) as archive:
+        for name in archive.namelist():
+            if include_histories or name.endswith('.json'):
+                archive.extract(name, raw)
+
+
+def historical(target, output, environment):
     raw = output / 'raw'
     raw.mkdir()
-    if target in ('paper-figures', 'benchmark-structure'):
-        with ZipFile(REFERENCE) as archive:
-            for name in archive.namelist():
-                if target == 'paper-figures' or name.endswith('.json'):
-                    archive.extract(name, raw)
-
-    if target == 'paper-figures':
-        paper_figures(raw, output)
-        return
-    work = legacy_layout(output, target)
+    if target == 'benchmark-structure':
+        extract_scores(raw)
+    checkout, python = environment
+    work = legacy_layout(output, target, checkout)
 
     def legacy(script, *args):
-        python = os.environ.get('TOGL_PYTHON', 'python3.8')
         run(work / 'repro' / script, *args, python=python, cwd=work)
 
     if target == 'benchmark-structure':
@@ -92,15 +119,44 @@ def paper_figures(raw, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('target', choices=TARGETS)
+    parser.add_argument('target', choices=(*TARGETS, 'check-togl'))
     target = parser.parse_args().target
-    folder = PAPER if target == 'paper-figures' else EXPERIMENTS / target.replace('-', '_')
+    environment = None
+    if target in ('check-togl', 'paper-reproduction', 'benchmark-structure', 'topology-probes'):
+        environment = check_togl()
+        if target == 'check-togl':
+            print(f'TOGL environment ready. Checkout: {environment[0]}. Python: {environment[1]}.')
+            return
+    folder_name = {
+        'paper-figures': 'paper_reproduction',
+        'benchmark-summary': 'benchmark_structure',
+        'probe-figures': 'topology_probes',
+    }
+    folder = EXPERIMENTS / folder_name.get(target, target.replace('-', '_'))
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
     output = folder / 'results' / 'runs' / stamp
     output.mkdir(parents=True)
     print(f'Results: {output}', flush=True)
     data = Path(os.environ.get('GTML_DATA', ROOT / 'src/data')).resolve()
-    if target == 'node-classification':
+    if target == 'paper-figures':
+        raw = output / 'raw'
+        extract_scores(raw, include_histories=True)
+        paper_figures(raw, output)
+    elif target == 'benchmark-summary':
+        raw = output / 'raw'
+        extract_scores(raw)
+        shutil.copy2(folder / 'results/reference/graph_stats.csv', output)
+        run(folder / 'graph_stats.py', '--reuse', '--results', raw, '--output', output)
+    elif target == 'probe-figures':
+        raw = output / 'raw'
+        with ZipFile(folder / 'results/reference/metrics.zip') as archive:
+            archive.extractall(raw)
+        run(folder / 'aggregate.py', '--results', raw, '--output', output)
+    elif target == 'node-classification':
+        if 'GTML_DATA' not in os.environ:
+            data = output / 'inputs'
+            with ZipFile(folder / 'inputs/pilot-splits.zip') as archive:
+                archive.extractall(data)
         run('-m', 'experiments.node_classification.train', '--data', data, '--output', output / 'training')
     elif target == 'oversquashing':
         module = 'experiments.oversquashing.'
@@ -116,7 +172,7 @@ def main():
             '--output', output / 'IMDB')
         run(ROOT / 'src/graph_stats.py', '--data-root', data, '--output', output / 'REDDIT')
     else:
-        historical(target, output)
+        historical(target, output, environment)
 
 
 if __name__ == '__main__':
